@@ -177,9 +177,9 @@ button,a{-webkit-tap-highlight-color:transparent}
 }
 .searchrow{display:flex; gap:8px; min-width:0}
 .field{position:relative; flex:1; min-width:0}
-.field > svg{position:absolute; left:14px; top:50%; transform:translateY(-50%); color:var(--muted); pointer-events:none}
+.field > svg{position:absolute; left:13px; top:50%; transform:translateY(-50%); color:var(--muted); pointer-events:none}
 .field input{
-  width:100%; height:52px; padding:0 44px 0 42px;
+  width:100%; height:52px; padding:0 12px 0 38px;
   border-radius:12px; border:1px solid var(--line-2);
   background:rgba(11,17,32,.72); color:var(--text);
   font-family:var(--font-body); font-size:16px; font-weight:600;
@@ -187,6 +187,7 @@ button,a{-webkit-tap-highlight-color:transparent}
   transition:border-color .18s ease, box-shadow .18s ease;
 }
 .field input::placeholder{color:#7C8BA1; font-weight:500}
+.field.has-value input{padding-right:40px}
 .field input:focus{border-color:var(--cyan); box-shadow:0 0 0 3px rgba(56,189,248,.18)}
 .field input::-webkit-search-cancel-button{-webkit-appearance:none; display:none}
 .search-clear{
@@ -584,7 +585,7 @@ html.modal-open, html.modal-open body{overflow:hidden}
           <div class="searchrow">
             <div class="field">
               <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-              <input type="search" id="q" name="q" placeholder="지번·건물명 검색 (예: 배양리, 에코미사)" autocomplete="off" enterkeyhint="search" aria-label="매물 검색어">
+              <input type="search" id="q" name="q" placeholder="지번·건물명 검색" autocomplete="off" enterkeyhint="search" aria-label="매물 검색어">
               <button type="button" class="search-clear" id="q-clear" hidden aria-label="검색어 지우기">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
               </button>
@@ -1394,9 +1395,11 @@ html.modal-open, html.modal-open body{overflow:hidden}
 
   var qInput = document.getElementById('q');
   var qClear = document.getElementById('q-clear');
+  var qField = qInput.parentNode;
   function onQueryChange(){
     state.query = qInput.value;
     qClear.hidden = qInput.value.length === 0;
+    if (qField && qField.classList) qField.classList.toggle('has-value', qInput.value.length > 0);
     /* a new search from the hero bar looks across every region and type */
     if (qInput.value.trim() !== '' && (state.region !== 'all' || state.type !== '전체')) {
       state.region = 'all';
@@ -1432,6 +1435,7 @@ html.modal-open, html.modal-open body{overflow:hidden}
     state.query = '';
     qInput.value = '';
     qClear.hidden = true;
+    if (qField && qField.classList) qField.classList.remove('has-value');
     saveSession('baekho.region', 'all');
     saveSession('baekho.type', '전체');
     paintTypeChips();

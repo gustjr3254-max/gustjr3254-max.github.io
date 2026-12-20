@@ -4,4 +4,18 @@
 <body>
 <div><span>390 x 844</span><iframe id="f-mobile" src="./index.html?preview=m" width="390" height="844"></iframe></div>
 <div><span>820 x 844</span><iframe id="f-tablet" src="./index.html?preview=t" width="820" height="844"></iframe></div>
+<script>
+(function(){
+  var y = Number(new URLSearchParams(location.search).get('y') || 0);
+  var b = Number(new URLSearchParams(location.search).get('by') || y);
+  function bind(id, top){
+    var f = document.getElementById(id);
+    function go(){ try { f.contentWindow.scrollTo(0, top); } catch (e) {} }
+    f.addEventListener('load', function(){ setTimeout(go, 250); });
+    if (f.contentDocument && f.contentDocument.readyState === 'complete') go();
+  }
+  bind('f-mobile', y);
+  bind('f-tablet', b);
+})();
+</script>
 </body></html>
