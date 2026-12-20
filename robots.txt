@@ -1,0 +1,27 @@
+# 미사역 백호 부동산 — https://gustjr3254-max.github.io/
+User-agent: *
+Allow: /
+
+# AI search crawlers
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Yeti
+Allow: /
+
+Sitemap: https://gustjr3254-max.github.io/sitemap.xml
