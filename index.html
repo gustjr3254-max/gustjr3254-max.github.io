@@ -388,8 +388,69 @@ button,a{-webkit-tap-highlight-color:transparent}
 }
 .l-open:active{background:rgba(245,158,11,.10)}
 .l-open:focus-visible{outline:none}
-.empty{text-align:center; padding:32px 18px}
+.empty{text-align:center; padding:28px 16px; border:1px dashed var(--line-2); border-radius:14px; background:rgba(11,17,32,.45)}
 .empty p{margin:0 0 14px; color:var(--text-2); font-weight:600}
+.empty-actions{display:flex; flex-wrap:wrap; justify-content:center; gap:8px}
+
+/* ---------- listing category windows (공장 / 상가) ---------- */
+.ltabs{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin:0 0 14px; min-width:0}
+.ltab{
+  appearance:none; display:flex; align-items:center; gap:10px; text-align:left;
+  min-height:70px; padding:12px 14px; border-radius:16px; min-width:0;
+  border:1px solid var(--line-2); background:rgba(17,28,51,.72); color:var(--text-2);
+  font-family:var(--font-body); cursor:pointer;
+  transition:background-color .2s ease, border-color .2s ease, color .2s ease, transform .12s ease, box-shadow .2s ease;
+}
+.ltab:hover{background:rgba(21,34,61,.92); border-color:var(--amber-line); color:var(--text)}
+.ltab:active{transform:scale(.985)}
+.ltab:focus-visible{outline:2px solid var(--cyan); outline-offset:2px}
+.ltab > svg{flex:none; color:var(--cyan)}
+.ltab-txt{display:flex; flex-direction:column; gap:1px; min-width:0}
+.lt-main{font-family:var(--font-display); font-weight:400; font-size:1.3rem; line-height:1.15; letter-spacing:.01em; white-space:nowrap}
+.lt-sub{font-size:.76rem; font-weight:700; line-height:1.3; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.ltab[aria-selected="true"]{
+  background:linear-gradient(180deg,#FBBF24,#F59E0B); border-color:rgba(180,83,9,.4); color:var(--amber-ink);
+  box-shadow:0 6px 16px rgba(245,158,11,.22), inset 0 1px 0 rgba(255,255,255,.4);
+}
+.ltab[aria-selected="true"] > svg{color:var(--amber-ink)}
+.ltab[aria-selected="true"] .lt-sub{color:rgba(26,18,0,.78)}
+.lpanel{
+  min-width:0; padding:clamp(14px,2.4vw,22px); border-radius:20px;
+  border:1px solid var(--line); background:linear-gradient(180deg, rgba(14,23,41,.92), rgba(11,17,32,.78));
+}
+
+/* 상가 window — 1:1 맞춤 브리핑 */
+.store-head{display:flex; flex-direction:column; gap:8px; margin-bottom:16px}
+.store-tags{display:flex; flex-wrap:wrap; gap:6px}
+.store-title{
+  margin:0; font-family:var(--font-display); font-weight:400;
+  font-size:clamp(1.35rem,3.2vw,1.85rem); line-height:1.25; color:var(--text); word-break:keep-all;
+}
+.store-title .hl{color:var(--amber-hi)}
+.store-lead{margin:0; max-width:70ch; color:var(--text-2); font-size:.96rem; line-height:1.62; font-weight:500; text-wrap:pretty; word-break:keep-all}
+.match-grid{display:grid; gap:10px; grid-template-columns:minmax(0,1fr); margin-bottom:14px}
+@media (min-width:720px){ .match-grid{grid-template-columns:repeat(3,minmax(0,1fr))} }
+.match-card{
+  display:flex; flex-direction:column; gap:5px; min-width:0; padding:14px 15px;
+  border-radius:14px; background:var(--panel); border:1px solid var(--line);
+}
+.match-no{font-family:var(--font-num); font-weight:700; font-size:.95rem; letter-spacing:.08em; color:var(--cyan)}
+.match-card h4{margin:0; font-size:1rem; font-weight:800; color:var(--text); line-height:1.35}
+.match-card p{margin:0; color:var(--muted); font-size:.88rem; line-height:1.58; word-break:keep-all}
+.store-checks{
+  display:grid; gap:8px; min-width:0; padding:14px 15px; margin-bottom:14px;
+  border-radius:14px; background:rgba(11,17,32,.56); border:1px solid var(--line);
+}
+.store-checks h4{margin:0; font-size:.98rem; font-weight:800; color:var(--text)}
+.store-checks ul{list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:6px}
+.store-checks li{
+  font-size:.8rem; font-weight:600; color:var(--cyan-text);
+  background:var(--cyan-soft); border:1px solid rgba(56,189,248,.24); border-radius:999px; padding:5px 11px;
+}
+.store-actions{display:grid; grid-template-columns:minmax(0,1fr); gap:8px; margin-bottom:10px}
+@media (min-width:600px){ .store-actions{grid-template-columns:repeat(2,minmax(0,1fr))} .store-actions .store-call{grid-column:1 / -1} }
+@media (min-width:900px){ .store-actions{grid-template-columns:repeat(3,minmax(0,1fr))} .store-actions .store-call{grid-column:auto} }
+.store-fine{margin:0 0 8px; color:var(--muted); font-size:.8rem; line-height:1.55; word-break:keep-all}
 
 /* ---------- office / inquiry / checklist ---------- */
 .office-top{display:grid; gap:14px; grid-template-columns:minmax(0,1fr); margin-bottom:14px}
@@ -631,11 +692,10 @@ html.modal-open, html.modal-open body{overflow:hidden}
             </div>
             <button type="submit" class="search-go">매물 찾기</button>
           </div>
-          <div class="type-chips" role="group" aria-label="매물 유형 필터">
+          <div class="type-chips" role="group" aria-label="공장·창고 유형 필터">
             <button type="button" class="tchip" data-type="전체" aria-pressed="true">전체</button>
             <button type="button" class="tchip" data-type="창고" aria-pressed="false">창고</button>
             <button type="button" class="tchip" data-type="공장" aria-pressed="false">공장</button>
-            <button type="button" class="tchip" data-type="오피스텔" aria-pressed="false">오피스텔</button>
           </div>
         </form>
       </div>
@@ -678,16 +738,93 @@ html.modal-open, html.modal-open body{overflow:hidden}
     <section class="sec wrap" id="listings" aria-labelledby="listings-title">
       <div class="sec-head">
         <h2 class="sec-title" id="listings-title">대표 <span class="hl">매물</span></h2>
-        <p class="sec-lead">카드를 누르면 상세 스펙과 전화·카카오톡·네이버 톡톡 바로 연결 버튼이 열립니다.</p>
+        <p class="sec-lead">공장·창고와 상가를 전용 창으로 나눠 보여 드립니다. 공장 카드를 누르면 상세 스펙과 전화·카카오톡·네이버 톡톡 바로 연결 버튼이 열립니다.</p>
       </div>
-      <div class="resultbar">
-        <p class="result-line" id="result-line" aria-live="polite">전체 권역 · 전체 유형 · 7건</p>
-        <button type="button" class="reset-btn" id="reset-filters" hidden>필터 초기화</button>
+
+      <div class="ltabs" role="tablist" aria-label="매물 창 선택">
+        <button type="button" class="ltab" role="tab" id="ltab-factory" data-category="factory" aria-controls="lpanel-factory" aria-selected="true" tabindex="0">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V10l6 3.5V10l6 3.5V4h6v17H3z"/><path d="M8 17h1M12 17h1M16 17h1"/></svg>
+          <span class="ltab-txt"><span class="lt-main">공장</span><span class="lt-sub" id="ltab-factory-sub">공장·창고 4건</span></span>
+        </button>
+        <button type="button" class="ltab" role="tab" id="ltab-store" data-category="store" aria-controls="lpanel-store" aria-selected="false" tabindex="-1">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1.5-4.5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M9 20v-5h6v5"/><path d="M3 9h18"/></svg>
+          <span class="ltab-txt"><span class="lt-main">상가</span><span class="lt-sub">1:1 맞춤 브리핑</span></span>
+        </button>
       </div>
-      <div class="lgrid" id="listing-grid"></div>
-      <div class="card empty" id="empty-state" hidden>
-        <p>조건에 맞는 매물이 없습니다. 검색어나 권역·유형을 바꿔 보세요.</p>
-        <button type="button" class="btn btn-ghost" id="empty-reset">검색·필터 초기화</button>
+
+      <!-- 공장·창고 window -->
+      <div class="lpanel" id="lpanel-factory" role="tabpanel" aria-labelledby="ltab-factory">
+        <div class="resultbar">
+          <p class="result-line" id="result-line" aria-live="polite">전체 권역 · 전체 유형 · 4건</p>
+          <button type="button" class="reset-btn" id="reset-filters" hidden>필터 초기화</button>
+        </div>
+        <div class="lgrid" id="listing-grid"></div>
+        <div class="empty" id="empty-state" hidden>
+          <p id="empty-text">조건에 맞는 매물이 없습니다. 검색어나 권역·유형을 바꿔 보세요.</p>
+          <div class="empty-actions">
+            <button type="button" class="btn btn-ghost" id="empty-reset">검색·필터 초기화</button>
+            <button type="button" class="btn btn-cyan" id="empty-store">상가 창 보기</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 상가 window -->
+      <div class="lpanel" id="lpanel-store" role="tabpanel" aria-labelledby="ltab-store" hidden>
+        <div class="store-head">
+          <div class="store-tags">
+            <span class="tag tag-type">상가</span>
+            <span class="tag tag-sub">하남 · 남양주</span>
+            <span class="tag tag-sub">확보매물</span>
+          </div>
+          <h3 class="store-title">하남·남양주 상가 <span class="hl">확보매물</span> · 1:1 맞춤 브리핑</h3>
+          <p class="store-lead">미사역 중심상권, 근린생활시설, 단지 내 상가까지. 업종과 희망 면적·예산을 알려 주시면 조건에 맞는 상가 확보매물만 추려 사무소에서 직접 안내합니다.</p>
+        </div>
+        <div class="match-grid">
+          <article class="match-card">
+            <span class="match-no" aria-hidden="true">01</span>
+            <h4>업종별 매칭</h4>
+            <p>식음·판매·메디컬·학원·서비스업까지, 입주 업종에 맞는 건축물 용도와 업종제한을 먼저 확인합니다.</p>
+          </article>
+          <article class="match-card">
+            <span class="match-no" aria-hidden="true">02</span>
+            <h4>면적별 매칭</h4>
+            <p>소형 근린생활시설부터 중대형 상가까지, 희망 면적과 층 조건에 맞는 후보를 추립니다.</p>
+          </article>
+          <article class="match-card">
+            <span class="match-no" aria-hidden="true">03</span>
+            <h4>예산별 매칭</h4>
+            <p>보증금·월세·권리금 예산 범위 안에서 환산보증금까지 따져 실현 가능한 조건만 제안합니다.</p>
+          </article>
+        </div>
+        <div class="store-checks">
+          <h4>상가 계약 전 확인 5가지</h4>
+          <ul>
+            <li>환산보증금 (하남 6.9억)</li>
+            <li>건축물 용도·업종제한</li>
+            <li>권리금·임대인 동의</li>
+            <li>원상회복 범위</li>
+            <li>확정일자·사업자등록</li>
+          </ul>
+        </div>
+        <div class="store-actions">
+          <a class="btn btn-kakao btn-lg" href="https://pf.kakao.com/_axlmmX/chat">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            카카오톡 상담
+          </a>
+          <a class="btn btn-ntalk btn-lg" href="https://talk.naver.com/ct/wh0jqs4" target="_blank" rel="noopener noreferrer">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><path d="M8 11.5h.01M12 11.5h.01M16 11.5h.01" stroke-width="3"/></svg>
+            네이버 톡톡
+          </a>
+          <a class="btn btn-amber btn-lg store-call" href="tel:031-796-3657">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            전화 상담 031-796-3657
+          </a>
+        </div>
+        <p class="store-fine">상가 매물은 현장 확인과 임대인 협의에 따라 수시로 변동되므로, 실시간 확보매물은 상담 때 바로 안내합니다.</p>
+        <a class="prompt-link" href="prompt:미사역 백호 부동산 상가 창을 보고 상가 상담을 요청했어요. 업종·희망 면적·예산을 여쭤보고 맞는 상가 확보매물을 찾아 주세요.">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4Z"/></svg>
+          상가 조건을 백호에게 보내기
+        </a>
       </div>
     </section>
 
@@ -1181,10 +1318,10 @@ html.modal-open, html.modal-open body{overflow:hidden}
       name:'하남', desc:'상가',
       fields: {
         traffic:'망월동 미사강변도시 · 5호선 미사역·하남종합운동장역 생활권',
-        access:'미사강변중앙로 간선 접근 · 오피스텔 단지 주차',
-        area:'전용 19.49~22.34㎡ 소형 오피스텔',
-        price:'월세 보증금 3,000~1억 / 월 25~45만 · 전세 1억 4,100',
-        point:'미사역 상권·배후 수요. 전자계약·HUG 보증보험·임대사업자 신고 지원'
+        access:'미사강변중앙로 간선 접근 · 단지·근린생활 상가 주차',
+        area:'미사역 중심상권 · 근린생활시설 · 단지 내 상가',
+        price:'환산보증금(하남 6.9억) 기준 · 업종·면적·예산별 1:1 상담',
+        point:'미사역 상권·배후 수요. 상가 임대차 계약 시 환산보증금·용도·업종제한·권리금·원상회복 확인 지원'
       }
     }
   };
@@ -1225,33 +1362,6 @@ html.modal-open, html.modal-open body{overflow:hidden}
       specs:[['연면적','461.36㎡'],['대지면적','793㎡'],['사용 부분','1층 일부 (전용 231.4㎡)'],['도로명','남양주시 와부읍 수레로 460-41'],['권역','와부·월문 · 근린·유통창고'],['유형','창고']],
       points:['1층 단독 출입','1층 일부 전용 231.4㎡','근린·유통 창고'],
       note:'건물 1층 일부를 사용하는 창고로 1층 단독 출입이 가능해 소규모 화물 동선에 적합합니다.'
-    },
-    {
-      id:'misa-eco-1431', region:'misa', type:'오피스텔',
-      title:'하남시 망월동 힐스테이트 에코 미사 1431호',
-      price:{ kind:'월세', deposit:'1억 700만', monthly:'25만' },
-      area:'전용 19.49㎡',
-      specs:[['전용면적','19.49㎡'],['층','고층 (20층 건물)'],['권역','하남 · 상가'],['유형','오피스텔']],
-      points:['전용 19.49㎡ 소형 원룸형','미사역 생활권','전자계약·HUG 보증보험 상담'],
-      note:'미사강변도시 소형 오피스텔로 실입주·임대 수요 모두 상담할 수 있습니다.'
-    },
-    {
-      id:'misa-land-617', region:'misa', type:'오피스텔',
-      title:'하남시 망월동 더랜드시티 617호',
-      price:{ kind:'월세', deposit:'3,000만', monthly:'45만' },
-      area:'전용 20.76㎡',
-      specs:[['전용면적','20.76㎡'],['권역','하남 · 상가'],['유형','오피스텔']],
-      points:['전용 20.76㎡','미사역·하남종합운동장역 생활권','실입주·임대 상담'],
-      note:'미사강변도시 더랜드시티 소형 오피스텔입니다.'
-    },
-    {
-      id:'misa-grange-1102-708', region:'misa', type:'오피스텔',
-      title:'하남시 망월동 힐스테이트 미사역 그랑파사쥬 1102동 708호',
-      price:{ kind:'전세', deposit:'1억 4,100만' },
-      area:'전용 22.34㎡',
-      specs:[['전용면적','22.34㎡'],['권역','하남 · 상가'],['유형','오피스텔']],
-      points:['전용 22.34㎡','전세 1억 4,100만','HUG 전세보증금 반환보증 상담'],
-      note:'미사역 인근 오피스텔 전세 매물로, HUG 전세보증금 반환보증 가능 여부를 함께 확인합니다.'
     }
   ];
   var BY_ID = {};
@@ -1295,10 +1405,13 @@ html.modal-open, html.modal-open body{overflow:hidden}
   var savedRegion = loadSession('baekho.region', 'all');
   if (savedRegion !== 'all' && !REGIONS[savedRegion]) savedRegion = 'all';
   var savedType = loadSession('baekho.type', '전체');
-  var VALID_TYPES = ['전체', '창고', '공장', '오피스텔'];
+  var VALID_TYPES = ['전체', '창고', '공장'];
   if (VALID_TYPES.indexOf(savedType) === -1) savedType = '전체';
+  var savedCategory = loadSession('baekho.listingTab', 'factory');
+  if (savedCategory !== 'factory' && savedCategory !== 'store') savedCategory = 'factory';
+  if (savedRegion === 'misa') savedCategory = 'store';
 
-  var state = { region: savedRegion, type: savedType, query: '' };
+  var state = { region: savedRegion, type: savedType, query: '', category: savedCategory };
 
   /* =========================================================
      5) Region tabs + comparison view
@@ -1310,8 +1423,13 @@ html.modal-open, html.modal-open body{overflow:hidden}
   function setRegion(region, opts){
     if (region !== 'all' && !REGIONS[region]) region = 'all';
     state.region = region;
+    /* 하남 권역은 상가 창, 남양주 권역은 공장·창고 창으로 이어서 보여 준다 */
+    if (region === 'misa') state.category = 'store';
+    else if (region !== 'all' && state.category === 'store') state.category = 'factory';
     saveSession('baekho.region', region);
+    saveSession('baekho.listingTab', state.category);
     renderRegion();
+    renderCategory();
     applyFilters();
     if (opts && opts.focusTab) {
       var active = rtabs.filter(function(t){ return t.getAttribute('data-region') === region; })[0];
@@ -1344,7 +1462,8 @@ html.modal-open, html.modal-open body{overflow:hidden}
       var r = REGIONS[state.region];
       var count = 0;
       LISTINGS.forEach(function(it){ if (it.region === state.region) count++; });
-      html += '<div class="rdetail"><div class="rdetail-head"><h3>' + r.name + '</h3><span class="tag tag-sub">' + r.desc + '</span><span class="tag tag-type">대표 매물 ' + count + '건</span></div><dl class="rdl">';
+      var countTag = count > 0 ? '<span class="tag tag-type">대표 매물 ' + count + '건</span>' : '<span class="tag tag-type">상가 1:1 맞춤 브리핑</span>';
+      html += '<div class="rdetail"><div class="rdetail-head"><h3>' + r.name + '</h3><span class="tag tag-sub">' + r.desc + '</span>' + countTag + '</div><dl class="rdl">';
       Object.keys(FIELD_LABELS).forEach(function(f){
         html += '<div class="rdl-row"><dt>' + FIELD_LABELS[f] + '</dt><dd>' + r.fields[f] + '</dd></div>';
       });
@@ -1384,12 +1503,63 @@ html.modal-open, html.modal-open body{overflow:hidden}
   });
 
   /* =========================================================
+     5b) Listing category windows — 공장(공장·창고) / 상가
+     ========================================================= */
+  var ltabs = Array.prototype.slice.call(document.querySelectorAll('.ltab'));
+  var lpanels = {
+    factory: document.getElementById('lpanel-factory'),
+    store: document.getElementById('lpanel-store')
+  };
+  var ltabFactorySub = document.getElementById('ltab-factory-sub');
+  if (ltabFactorySub) ltabFactorySub.textContent = '공장·창고 ' + LISTINGS.length + '건';
+
+  function setCategory(category, opts){
+    if (category !== 'factory' && category !== 'store') category = 'factory';
+    state.category = category;
+    saveSession('baekho.listingTab', category);
+    renderCategory();
+    applyFilters();
+    if (opts && opts.focusTab) {
+      var active = ltabs.filter(function(t){ return t.getAttribute('data-category') === category; })[0];
+      if (active) active.focus();
+    }
+  }
+
+  function renderCategory(){
+    ltabs.forEach(function(t){
+      var on = t.getAttribute('data-category') === state.category;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+    });
+    Object.keys(lpanels).forEach(function(k){
+      if (lpanels[k]) lpanels[k].hidden = (k !== state.category);
+    });
+  }
+
+  ltabs.forEach(function(tab, idx){
+    tab.addEventListener('click', function(){ setCategory(tab.getAttribute('data-category')); });
+    tab.addEventListener('keydown', function(e){
+      var ni = null;
+      if (e.key === 'ArrowRight') ni = (idx + 1) % ltabs.length;
+      else if (e.key === 'ArrowLeft') ni = (idx - 1 + ltabs.length) % ltabs.length;
+      else if (e.key === 'Home') ni = 0;
+      else if (e.key === 'End') ni = ltabs.length - 1;
+      if (ni !== null) {
+        e.preventDefault();
+        setCategory(ltabs[ni].getAttribute('data-category'), { focusTab: true });
+      }
+    });
+  });
+
+  /* =========================================================
      6) Listings grid + filtering
      ========================================================= */
   var grid = document.getElementById('listing-grid');
   var resultLine = document.getElementById('result-line');
   var resetBtn = document.getElementById('reset-filters');
   var emptyState = document.getElementById('empty-state');
+  var emptyText = document.getElementById('empty-text');
+  var emptyStore = document.getElementById('empty-store');
   var cards = [];
 
   (function buildCards(){
@@ -1427,6 +1597,10 @@ html.modal-open, html.modal-open body{overflow:hidden}
     var regionName = state.region === 'all' ? '전체 권역' : REGIONS[state.region].name;
     resultLine.innerHTML = regionName + ' · ' + state.type + ' · <strong>' + shown + '건</strong>';
     emptyState.hidden = shown !== 0;
+    if (shown === 0 && emptyText) {
+      if (state.region === 'misa' && !q) emptyText.textContent = '하남 권역 상가는 「상가」 창의 1:1 맞춤 브리핑에서 안내합니다.';
+      else emptyText.textContent = '조건에 맞는 매물이 없습니다. 검색어나 권역·유형을 바꿔 보거나 상가 창을 확인해 보세요.';
+    }
     var dirty = state.region !== 'all' || state.type !== '전체' || q !== '';
     resetBtn.hidden = !dirty;
   }
@@ -1454,13 +1628,16 @@ html.modal-open, html.modal-open body{overflow:hidden}
     qClear.hidden = qInput.value.length === 0;
     if (qField && qField.classList) qField.classList.toggle('has-value', qInput.value.length > 0);
     /* a new search from the hero bar looks across every region and type */
-    if (qInput.value.trim() !== '' && (state.region !== 'all' || state.type !== '전체')) {
+    if (qInput.value.trim() !== '' && (state.region !== 'all' || state.type !== '전체' || state.category !== 'factory')) {
       state.region = 'all';
       state.type = '전체';
+      state.category = 'factory';
       saveSession('baekho.region', 'all');
       saveSession('baekho.type', '전체');
+      saveSession('baekho.listingTab', 'factory');
       paintTypeChips();
       renderRegion();
+      renderCategory();
     }
     applyFilters();
   }
@@ -1497,6 +1674,16 @@ html.modal-open, html.modal-open body{overflow:hidden}
   }
   resetBtn.addEventListener('click', resetAll);
   document.getElementById('empty-reset').addEventListener('click', resetAll);
+  if (emptyStore) {
+    emptyStore.addEventListener('click', function(){
+      setCategory('store', { focusTab: true });
+      var target = document.getElementById('listings');
+      if (target && target.scrollIntoView) {
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      }
+    });
+  }
 
   /* =========================================================
      7) Listing detail modal
@@ -1628,6 +1815,7 @@ html.modal-open, html.modal-open body{overflow:hidden}
      ========================================================= */
   paintTypeChips();
   renderRegion();
+  renderCategory();
   applyFilters();
 })();
 </script>
