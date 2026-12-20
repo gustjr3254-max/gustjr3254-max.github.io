@@ -1,0 +1,1104 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="color-scheme" content="light">
+<meta name="description" content="미사역 백호 공인중개사사무소 — 남양주·하남 공장·창고 & 미사역 상가 전문 중개. 대표 신현석 공인중개사.">
+<title>미사역 백호 부동산</title>
+<style>
+/*
+  Look of its own — three possibilities before settling (no two alike in material or color):
+  1) A drafting table in daylight: crisp white paper, royal-navy blueprint ink, warm amber pencil marks.
+  2) A sunlit architectural light-table: slate-white ground with soft sky-blue and champagne-gold light waves.
+  3) A warehouse loading dock at noon: pale concrete, navy steel shutters, amber dock-bay numbering.
+  Chosen: (1) on top of (2) — a clean wireframe warehouse skyline in royal-navy ink standing on a
+  light-slate perspective site-plan grid, washed with pastel sky-blue and champagne-gold light waves.
+  Ground: #FFFFFF / #F8FAFC slate-white; royal-navy blue #1D4ED8 for links, icons and cool accents;
+  warm amber-gold #D97706 (deep #B45309 for text on white) for prices and primary actions.
+  Everything sits as crisp white glass plates floating just above the daylight light table,
+  with dock-bay numbering (01–04) set in JetBrains Mono like stencilled blueprint plates.
+*/
+:root{
+  --bg:#FFFFFF;
+  --bg-soft:#F8FAFC;
+  --panel:rgba(255,255,255,.92);
+  --panel-soft:#F8FAFC;
+  --line:#E2E8F0;
+  --line-strong:#CBD5E1;
+  --text:#0F172A;
+  --text-2:#334155;
+  --muted:#64748B;
+  --blue:#1D4ED8;
+  --blue-hi:#2563EB;
+  --blue-deep:#1E40AF;
+  --blue-tint:rgba(29,78,216,.06);
+  --blue-tint-2:rgba(29,78,216,.10);
+  --amber:#D97706;
+  --amber-hi:#F59E0B;
+  --amber-deep:#B45309;
+  --amber-ink:#2A1600;
+  --amber-soft:#FEF3C7;
+  --amber-tint:rgba(217,119,6,.09);
+  --kakao:#FEE500;
+  --kakao-ink:#1F1300;
+  --shadow-card:0 1px 2px rgba(15,23,42,.04), 0 10px 30px rgba(15,23,42,.07);
+  --shadow-card-hi:0 2px 4px rgba(15,23,42,.05), 0 18px 44px rgba(15,23,42,.10);
+  --radius:18px;
+  --font-display:"Do Hyeon","Pretendard",sans-serif;
+  --font-body:"Pretendard",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"JetBrains Mono","Pretendard",monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; min-height:100vh; background:var(--bg); color:var(--text);
+  font-family:var(--font-body); font-size:16px; line-height:1.6;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  overflow-x:clip;
+}
+h1,h2,h3,h4,p{margin-top:0}
+img,svg{display:inline-block}
+button,a{-webkit-tap-highlight-color:transparent}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* ---------- fixed backdrop layers ---------- */
+.glow{
+  position:fixed; inset:0; z-index:0; pointer-events:none;
+  background:
+    radial-gradient(60% 42% at 84% 2%, rgba(251,191,36,.16), transparent 70%),
+    radial-gradient(55% 40% at 4% 26%, rgba(56,189,248,.13), transparent 70%),
+    radial-gradient(82% 52% at 16% 100%, rgba(29,78,216,.075), transparent 72%),
+    linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 55%, #FFFFFF 100%);
+}
+#bg{ position:fixed; inset:0; z-index:0; width:100%; height:100%; display:block; pointer-events:none }
+.page{ position:relative; z-index:1; min-height:100vh; display:flex; flex-direction:column }
+.wrap{ width:100%; max-width:1120px; margin:0 auto; padding-inline:clamp(16px,4vw,36px) }
+main{ flex:1 }
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky; top:0; z-index:30;
+  background:rgba(255,255,255,.86);
+  -webkit-backdrop-filter:blur(14px) saturate(1.2);
+  backdrop-filter:blur(14px) saturate(1.2);
+  border-bottom:1px solid var(--line);
+}
+.topbar-in{ display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:56px }
+.brand{ display:inline-flex; align-items:center; gap:9px; min-height:44px; color:var(--text); text-decoration:none; min-width:0 }
+.brand svg{ flex:none }
+.brand b{ font-family:var(--font-display); font-weight:400; font-size:1.06rem; letter-spacing:.01em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.brand b .hl{ color:var(--amber-deep) }
+.top-call{
+  flex:none; display:inline-flex; align-items:center; gap:7px; min-height:44px; padding:0 14px;
+  border-radius:12px; border:1px solid rgba(217,119,6,.38); background:var(--amber-tint);
+  color:var(--amber-deep); font-weight:700; font-size:.92rem; text-decoration:none;
+  transition:background-color .18s ease, transform .12s ease;
+  touch-action:manipulation;
+}
+.top-call:hover{ background:rgba(217,119,6,.16) }
+.top-call:active{ transform:scale(.96) }
+.top-call:focus-visible{ outline:2px solid var(--blue); outline-offset:2px }
+
+/* ---------- hero ---------- */
+.hero{ padding:clamp(32px,5.6vw,70px) 0 clamp(24px,4vw,40px); display:grid; gap:26px }
+.hero-title{
+  font-family:var(--font-display); font-weight:400;
+  font-size:clamp(2.05rem,6.7vw,3.6rem); line-height:1.14; letter-spacing:-.01em;
+  margin:0 0 16px; text-wrap:balance; color:var(--text);
+  text-shadow:0 1px 0 rgba(255,255,255,.9);
+}
+.hero-title .hl{ color:var(--amber-deep) }
+.hero-sub{
+  margin:0 0 16px; font-size:clamp(1.02rem,2.5vw,1.28rem); font-weight:600;
+  color:var(--text-2); line-height:1.5; text-wrap:balance;
+}
+.hero-sub .amp{ color:var(--blue) }
+.rep{ display:inline-flex; align-items:center; gap:8px; color:var(--muted); font-size:.98rem; font-weight:600; margin:0 }
+.rep svg{ flex:none; color:var(--amber) }
+.rep strong{ color:var(--text-2); font-weight:700 }
+
+.actions{
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px;
+  padding:14px; border-radius:22px;
+  background:var(--panel); border:1px solid var(--line);
+  box-shadow:var(--shadow-card-hi);
+}
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  min-height:54px; padding:10px 10px; border-radius:14px;
+  font-family:var(--font-body); font-weight:700; font-size:.95rem; line-height:1.25;
+  text-decoration:none; text-align:center; cursor:pointer; border:1px solid transparent;
+  transition:transform .13s ease, background-color .18s ease, border-color .18s ease, box-shadow .18s ease;
+  touch-action:manipulation;
+}
+.btn svg{ flex:none }
+.btn:active{ transform:scale(.97) }
+.btn:focus-visible{ outline:2px solid var(--blue); outline-offset:2px }
+.btn-amber{
+  background:linear-gradient(180deg,#FBBF24,#E08A08); color:var(--amber-ink);
+  border-color:rgba(180,83,9,.28);
+  box-shadow:0 6px 16px rgba(217,119,6,.22), inset 0 1px 0 rgba(255,255,255,.45);
+}
+.btn-amber:hover{ box-shadow:0 10px 24px rgba(217,119,6,.32), inset 0 1px 0 rgba(255,255,255,.45) }
+.btn-cyan{ background:linear-gradient(180deg,#2563EB,#1D4ED8); border-color:#1E40AF; color:#FFFFFF; box-shadow:0 6px 16px rgba(29,78,216,.22) }
+.btn-cyan:hover{ box-shadow:0 10px 24px rgba(29,78,216,.3) }
+.btn-kakao{ background:var(--kakao); color:var(--kakao-ink); border-color:rgba(180,150,0,.35); box-shadow:0 6px 16px rgba(180,150,0,.14) }
+.btn-kakao:hover{ box-shadow:0 10px 24px rgba(180,150,0,.22) }
+.btn-ghost{ background:#FFFFFF; border-color:var(--line-strong); color:var(--text); box-shadow:0 1px 2px rgba(15,23,42,.04) }
+.btn-ghost:hover{ background:var(--bg-soft) }
+.btn-lg{ min-height:58px; font-size:1.04rem; border-radius:16px }
+
+/* ---------- sections ---------- */
+.sec{ padding-top:clamp(24px,3.8vw,42px) }
+.sec-head{ display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 16px; margin-bottom:16px }
+.sec-title{
+  font-family:var(--font-display); font-weight:400;
+  font-size:clamp(1.5rem,3.4vw,2.05rem); line-height:1.25; letter-spacing:-.005em;
+  margin:0; color:var(--text);
+}
+.sec-note{ margin:0; color:var(--muted); font-size:.94rem }
+
+.card{
+  position:relative; background:var(--panel); border:1px solid var(--line);
+  border-radius:var(--radius); padding:clamp(16px,2.5vw,22px);
+  box-shadow:var(--shadow-card);
+}
+.grid{ display:grid; gap:12px; grid-template-columns:minmax(0,1fr) }
+
+/* ---------- tabs ---------- */
+.tabs{
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px;
+  padding:5px; margin-bottom:14px; border-radius:16px;
+  background:var(--panel); border:1px solid var(--line);
+  box-shadow:var(--shadow-card);
+}
+.tab{
+  appearance:none; border:0; background:transparent; color:var(--text-2);
+  font-family:var(--font-body); font-weight:700; font-size:clamp(.95rem,2.6vw,1.04rem);
+  min-height:48px; border-radius:12px; cursor:pointer;
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  transition:background-color .2s ease, color .2s ease, transform .12s ease;
+  touch-action:manipulation;
+}
+.tab:hover{ color:var(--text); background:var(--bg-soft) }
+.tab[aria-selected="true"]{
+  background:linear-gradient(180deg,#FBBF24,#E08A08); color:var(--amber-ink);
+  box-shadow:0 6px 16px rgba(217,119,6,.22), inset 0 1px 0 rgba(255,255,255,.45);
+}
+.tab:active{ transform:scale(.97) }
+.tab:focus-visible{ outline:2px solid var(--blue); outline-offset:2px }
+
+.panel-lead{ margin:0 0 12px; color:var(--muted); font-size:.95rem }
+.panel[hidden]{ display:none }
+.panel{ animation:panelIn .28s ease both }
+@keyframes panelIn{ from{ opacity:0; transform:translateY(8px) } to{ opacity:1; transform:none } }
+
+/* ---------- listings ---------- */
+.listing{ display:flex; flex-direction:column; gap:14px; transition:border-color .2s ease, box-shadow .2s ease }
+.listing:hover{ border-color:rgba(217,119,6,.42); box-shadow:var(--shadow-card-hi) }
+.listing-head{ display:flex; align-items:flex-start; justify-content:space-between; gap:12px }
+.listing h3{ margin:0; font-size:clamp(1.08rem,2.4vw,1.22rem); font-weight:800; line-height:1.4; letter-spacing:-.01em; color:var(--text) }
+.bay{
+  flex:none; font-family:var(--font-mono); font-size:.78rem; font-weight:700; letter-spacing:.08em;
+  line-height:1; padding:6px 8px; border-radius:8px;
+  color:var(--blue); background:var(--blue-tint); border:1px solid rgba(29,78,216,.28);
+}
+.price{
+  display:flex; flex-wrap:wrap; gap:8px 18px; align-items:stretch;
+  padding:12px 14px; border-radius:12px;
+  background:var(--panel-soft); border:1px solid var(--line);
+}
+.price-item{ display:flex; flex-direction:column; gap:2px; min-width:0 }
+.price-item + .price-item{ padding-left:18px; border-left:1px solid var(--line) }
+.price-label{ font-size:.78rem; font-weight:600; color:var(--muted); letter-spacing:.02em }
+.price-val{
+  font-family:var(--font-mono); font-weight:700;
+  font-size:clamp(1.22rem,3vw,1.42rem); line-height:1.25; color:var(--amber-deep); white-space:nowrap;
+}
+.spec{ margin:0; display:flex; align-items:flex-start; gap:9px; color:var(--text-2); font-size:.97rem; line-height:1.56; font-weight:500 }
+.spec svg{ flex:none; margin-top:3px; color:var(--blue) }
+.office-lead{ margin:0 0 4px; color:var(--text-2); font-size:1rem; line-height:1.6; font-weight:600 }
+
+.chips{ display:flex; flex-wrap:wrap; gap:8px; margin:2px 0 0; padding:0; list-style:none }
+.chip{
+  display:inline-flex; align-items:center; min-height:34px; padding:5px 12px; border-radius:999px;
+  font-size:.89rem; font-weight:600; color:var(--blue-deep);
+  background:var(--blue-tint); border:1px solid rgba(29,78,216,.22);
+}
+.chip.amber{ color:var(--amber-deep); background:var(--amber-soft); border-color:#FCD34D }
+
+/* ---------- spec checklist ---------- */
+.checklist{ margin-top:12px }
+.checklist-head{ display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:6px 16px; margin-bottom:12px }
+.checklist h3{ margin:0; font-size:1.08rem; font-weight:800 }
+.checklist .hint{ margin:0; color:var(--muted); font-size:.89rem }
+.check-list{ display:grid; gap:8px }
+.check-item{
+  appearance:none; width:100%; display:flex; align-items:center; gap:12px;
+  min-height:52px; padding:10px 14px; border-radius:12px; text-align:left;
+  border:1px solid var(--line); background:var(--panel-soft);
+  color:var(--text-2); font-family:var(--font-body); font-size:.98rem; font-weight:600; cursor:pointer;
+  transition:background-color .18s ease, border-color .18s ease, color .18s ease, transform .12s ease;
+  touch-action:manipulation;
+}
+.check-item:active{ transform:scale(.985) }
+.check-item:focus-visible{ outline:2px solid var(--blue); outline-offset:2px }
+.check-box{
+  flex:none; width:24px; height:24px; border-radius:7px;
+  border:1.5px solid var(--line-strong); background:#FFFFFF;
+  display:inline-flex; align-items:center; justify-content:center;
+  transition:background-color .18s ease, border-color .18s ease;
+}
+.check-box svg{ opacity:0; transform:scale(.6); transition:opacity .18s ease, transform .18s ease; color:var(--amber-ink) }
+.check-item[aria-pressed="true"]{ background:var(--amber-soft); border-color:rgba(217,119,6,.5); color:var(--text) }
+.check-item[aria-pressed="true"] .check-box{ background:#FBBF24; border-color:var(--amber) }
+.check-item[aria-pressed="true"] .check-box svg{ opacity:1; transform:none }
+
+/* ---------- why baekho ---------- */
+.why-card{ display:flex; flex-direction:column; gap:10px }
+.why-top{ display:flex; align-items:center; justify-content:space-between; gap:12px }
+.why-ico{ display:inline-flex; color:var(--amber) }
+.why-card h3{ margin:0; font-size:clamp(1.05rem,2.2vw,1.16rem); font-weight:800; line-height:1.42; letter-spacing:-.005em }
+.why-card p{ margin:0; color:var(--muted); font-size:.95rem; line-height:1.62 }
+
+/* ---------- inquiry builder ---------- */
+.inquiry-card{ display:flex; flex-direction:column; gap:18px }
+.inq-row{ display:flex; flex-direction:column; gap:10px }
+.inq-label{ margin:0; font-size:.9rem; font-weight:700; color:var(--muted) }
+.choices{ display:flex; flex-wrap:wrap; gap:8px }
+.choice{
+  appearance:none; min-height:48px; padding:10px 16px; border-radius:12px;
+  border:1px solid var(--line-strong); background:#FFFFFF;
+  color:var(--text-2); font-family:var(--font-body); font-size:.98rem; font-weight:700; cursor:pointer;
+  transition:transform .12s ease, background-color .18s ease, border-color .18s ease, color .18s ease, box-shadow .18s ease;
+  touch-action:manipulation;
+}
+.choice:hover{ background:var(--bg-soft); border-color:#94A3B8 }
+.choice:active{ transform:scale(.97) }
+.choice:focus-visible{ outline:2px solid var(--blue); outline-offset:2px }
+.choice[aria-pressed="true"]{
+  background:linear-gradient(180deg,#FBBF24,#E08A08); border-color:rgba(180,83,9,.3); color:var(--amber-ink);
+  box-shadow:0 6px 16px rgba(217,119,6,.22), inset 0 1px 0 rgba(255,255,255,.45);
+}
+.inq-summary{
+  display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px;
+  padding:14px 16px; border-radius:14px;
+  background:#EFF6FF; border:1px solid #BFDBFE;
+}
+.summary-tag{ font-size:.78rem; font-weight:700; color:var(--blue); padding:4px 8px; border:1px solid rgba(29,78,216,.35); border-radius:6px; line-height:1.2; background:#FFFFFF }
+.summary-text{ margin:0; font-size:1rem; font-weight:600; color:var(--text-2); line-height:1.5 }
+.summary-text strong{ color:var(--amber-deep); font-weight:800 }
+.inq-actions{ display:grid; grid-template-columns:minmax(0,1fr); gap:10px }
+.prompt-link{
+  align-self:flex-start; display:inline-flex; align-items:center; gap:8px;
+  min-height:44px; padding:8px 2px; color:var(--blue);
+  font-size:.95rem; font-weight:700; text-decoration:none;
+  border-bottom:1px dashed rgba(29,78,216,.45);
+}
+.prompt-link:hover{ color:var(--blue-deep) }
+.prompt-link:focus-visible{ outline:2px solid var(--blue); outline-offset:3px; border-radius:4px }
+
+/* ---------- footer ---------- */
+.footer{
+  margin-top:clamp(44px,7vw,88px);
+  border-top:1px solid var(--line);
+  background:rgba(248,250,252,.92);
+  padding:24px 0 calc(26px + env(safe-area-inset-bottom));
+  text-align:center;
+}
+.footer-in{ display:flex; flex-direction:column; align-items:center; gap:2px }
+.foot-brand{ margin:0; font-weight:800; font-size:.98rem; color:var(--text-2) }
+.foot-meta{ margin:0; font-size:.92rem; color:var(--muted); line-height:1.9 }
+.foot-meta a{
+  display:inline-flex; align-items:center; min-height:44px; padding:0 3px;
+  color:var(--amber-deep); font-weight:700; text-decoration:none;
+  font-family:var(--font-mono); font-size:.9rem; vertical-align:middle;
+}
+.foot-meta a:hover{ text-decoration:underline }
+.foot-meta a:focus-visible{ outline:2px solid var(--blue); outline-offset:2px; border-radius:4px }
+
+/* ---------- responsive (lays out by width; <html data-wide>) ---------- */
+@media (min-width:600px){
+  .inq-actions{ grid-template-columns:repeat(2,minmax(0,1fr)) }
+}
+@media (min-width:560px) and (max-width:879px){
+  .actions{ grid-template-columns:repeat(4,minmax(0,1fr)) }
+}
+@media (min-width:760px){
+  .grid-2{ grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .span-2{ grid-column:1 / -1 }
+  .check-list{ grid-template-columns:repeat(3,minmax(0,1fr)) }
+  .mini-features{ grid-template-columns:repeat(3,minmax(0,1fr)) }
+}
+@media (min-width:900px){
+  .hero{ grid-template-columns:1.15fr .85fr; align-items:end; gap:44px }
+  .hero-copy{ padding-bottom:6px }
+  .card,.tabs,.actions{
+    -webkit-backdrop-filter:blur(16px) saturate(1.15);
+    backdrop-filter:blur(16px) saturate(1.15);
+  }
+}
+@media (min-width:1040px){
+  .actions{ grid-template-columns:repeat(2,minmax(0,1fr)) }
+}
+
+/* ---------- mini features (office tab) ---------- */
+.mini-features{ display:grid; gap:10px; margin-top:4px }
+.mini-feature{
+  display:flex; align-items:flex-start; gap:12px;
+  padding:14px; border-radius:12px;
+  background:var(--panel-soft); border:1px solid var(--line);
+}
+.mini-feature svg{ flex:none; margin-top:2px; color:var(--blue) }
+.mini-feature h4{ margin:0 0 2px; font-size:1rem; font-weight:800; color:var(--text) }
+.mini-feature p{ margin:0; font-size:.9rem; color:var(--muted); line-height:1.5 }
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{
+    animation-duration:.001ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;
+    scroll-behavior:auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<div class="glow" aria-hidden="true"></div>
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<div class="page">
+  <header class="topbar">
+    <div class="wrap topbar-in">
+      <a class="brand" href="#top" aria-label="미사역 백호 부동산 맨 위로">
+        <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M4 28V13.5L16 6l12 7.5V28" stroke="#1D4ED8" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M10 28V18h12v10" stroke="#D97706" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M10 21.5h12M10 24.5h12" stroke="#D97706" stroke-width="1.4" opacity=".65"/>
+        </svg>
+        <b>미사역 <span class="hl">백호</span> 부동산</b>
+      </a>
+      <a class="top-call" href="tel:031-796-3657">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        전화
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ============ HERO ============ -->
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 class="hero-title" id="hero-title">미사역 <span class="hl">백호</span> 공인중개사사무소</h1>
+        <p class="hero-sub">남양주·하남 공장·창고 <span class="amp">&amp;</span> 미사역 상가 전문 중개</p>
+        <p class="rep">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6.5 16a3 3 0 0 1 5 0M14 10h4M14 14h3"/></svg>
+          <strong>대표 신현석 공인중개사</strong>
+        </p>
+      </div>
+
+      <div class="actions" aria-label="바로 연락하기">
+        <a class="btn btn-amber" href="tel:031-796-3657">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          전화 상담
+        </a>
+        <a class="btn btn-cyan" href="tel:010-2481-3657">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+          휴대폰 직통
+        </a>
+        <a class="btn btn-kakao" href="https://pf.kakao.com/_axlmmX/chat">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          카카오톡 상담
+        </a>
+        <a class="btn btn-ghost" href="https://blog.naver.com/shin_sojang">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          신소장 블로그
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ LISTINGS / TABS ============ -->
+    <section class="sec wrap" aria-labelledby="listings-title">
+      <div class="sec-head">
+        <h2 class="sec-title" id="listings-title">취급 매물</h2>
+        <p class="sec-note">탭을 눌러 유형별 매물을 확인하세요.</p>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="부동산 유형 선택">
+        <button type="button" class="tab" role="tab" id="tab-factory" aria-controls="panel-factory" aria-selected="true" tabindex="0">공장·창고</button>
+        <button type="button" class="tab" role="tab" id="tab-retail" aria-controls="panel-retail" aria-selected="false" tabindex="-1">상가</button>
+        <button type="button" class="tab" role="tab" id="tab-office" aria-controls="panel-office" aria-selected="false" tabindex="-1">오피스텔</button>
+      </div>
+
+      <!-- 공장·창고 -->
+      <div class="panel" id="panel-factory" role="tabpanel" aria-labelledby="tab-factory">
+        <p class="panel-lead">남양주 공장·창고 대표 매물</p>
+        <div class="grid grid-2">
+          <article class="card listing">
+            <div class="listing-head">
+              <h3>와부읍 월문리 1층 창고·공장</h3>
+              <span class="bay" aria-label="매물 번호 01">01</span>
+            </div>
+            <div class="price">
+              <div class="price-item"><span class="price-label">보증금</span><span class="price-val">2,300</span></div>
+              <div class="price-item"><span class="price-label">월세</span><span class="price-val">230만</span></div>
+            </div>
+            <p class="spec">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+              전용 231.4㎡(약 70평) · 1층 단독 출입
+            </p>
+          </article>
+
+          <article class="card listing">
+            <div class="listing-head">
+              <h3>진건읍 배양리 대형 창고·공장</h3>
+              <span class="bay" aria-label="매물 번호 02">02</span>
+            </div>
+            <div class="price">
+              <div class="price-item"><span class="price-label">보증금</span><span class="price-val">1억</span></div>
+              <div class="price-item"><span class="price-label">월세</span><span class="price-val">700만</span></div>
+            </div>
+            <p class="spec">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+              화장실 2개 · 대형 차량 진입
+            </p>
+          </article>
+
+          <article class="card listing">
+            <div class="listing-head">
+              <h3>진건읍 배양리 공장·창고</h3>
+              <span class="bay" aria-label="매물 번호 03">03</span>
+            </div>
+            <div class="price">
+              <div class="price-item"><span class="price-label">보증금</span><span class="price-val">1억 5,000</span></div>
+              <div class="price-item"><span class="price-label">월세</span><span class="price-val">950만</span></div>
+            </div>
+            <p class="spec">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+              물류·제조 최적 입지
+            </p>
+          </article>
+
+          <article class="card listing">
+            <div class="listing-head">
+              <h3>오남읍 오남리 나동 창고·공장</h3>
+              <span class="bay" aria-label="매물 번호 04">04</span>
+            </div>
+            <div class="price">
+              <div class="price-item"><span class="price-label">보증금</span><span class="price-val">3,000</span></div>
+              <div class="price-item"><span class="price-label">월세</span><span class="price-val">250만</span></div>
+            </div>
+            <p class="spec">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+              대지 1,148㎡(약 347평) · 마당 넓음
+            </p>
+          </article>
+        </div>
+
+        <div class="card checklist">
+          <div class="checklist-head">
+            <h3>공장·창고 계약 전 체크리스트</h3>
+            <p class="hint">눌러서 하나씩 확인해 보세요.</p>
+          </div>
+          <div class="check-list">
+            <button type="button" class="check-item" data-check="industry" aria-pressed="false">
+              <span class="check-box" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.2 4.2L19 7"/></svg></span>
+              제조·물류 업종 검토
+            </button>
+            <button type="button" class="check-item" data-check="road" aria-pressed="false">
+              <span class="check-box" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.2 4.2L19 7"/></svg></span>
+              진입도로·차량 톤수 확인
+            </button>
+            <button type="button" class="check-item" data-check="building" aria-pressed="false">
+              <span class="check-box" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.2 4.2L19 7"/></svg></span>
+              건축물대장·등기 사전 분석
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 상가 -->
+      <div class="panel" id="panel-retail" role="tabpanel" aria-labelledby="tab-retail" hidden>
+        <p class="panel-lead">미사역 역세권·미사강변도시 상가 전문</p>
+        <div class="grid grid-2">
+          <article class="card listing">
+            <div class="listing-head">
+              <h3>미사역 중심상권 1층 상가</h3>
+              <span class="bay" aria-label="매물 번호 01">01</span>
+            </div>
+            <p class="spec">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              역세권 유동인구 · 식음/판매/메디컬
+            </p>
+          </article>
+
+          <article class="card listing">
+            <div class="listing-head">
+              <h3>근린생활·단지 내 상가</h3>
+              <span class="bay" aria-label="매물 번호 02">02</span>
+            </div>
+            <p class="spec">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              안정적 배후세대 · 학원/카페/편의시설
+            </p>
+          </article>
+
+          <article class="card listing span-2">
+            <div class="listing-head">
+              <h3>상가 임대차 실무 체크</h3>
+              <span class="bay" aria-label="매물 번호 03">03</span>
+            </div>
+            <p class="spec">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>
+              환산보증금(하남 6.9억)·용도·업종제한·권리금·원상회복 원스톱 검토
+            </p>
+            <ul class="chips" aria-label="상가 실무 체크 항목">
+              <li class="chip amber">환산보증금(하남 6.9억)</li>
+              <li class="chip">용도</li>
+              <li class="chip">업종제한</li>
+              <li class="chip">권리금</li>
+              <li class="chip">원상회복</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+
+      <!-- 오피스텔 -->
+      <div class="panel" id="panel-office" role="tabpanel" aria-labelledby="tab-office" hidden>
+        <article class="card listing">
+          <div class="listing-head">
+            <h3>하남 미사 주요 오피스텔</h3>
+          </div>
+          <p class="office-lead">힐스테이트 에코 미사 · 더랜드시티 · 퀸즈파크 등</p>
+          <p class="spec">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-4h6v4M9 10h.01M15 10h.01M9 14h.01M15 14h.01"/></svg>
+            전자계약·HUG 보증보험·임대사업자 신고 지원
+          </p>
+          <div class="mini-features">
+            <div class="mini-feature">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m8 15 3 3 5-6"/></svg>
+              <div>
+                <h4>전자계약</h4>
+                <p>국토교통부 전자계약으로 비대면 진행</p>
+              </div>
+            </div>
+            <div class="mini-feature">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              <div>
+                <h4>HUG 보증보험</h4>
+                <p>전세보증금 반환보증 확인</p>
+              </div>
+            </div>
+            <div class="mini-feature">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 13h6M9 17h4"/></svg>
+              <div>
+                <h4>임대사업자 신고</h4>
+                <p>신고와 사후 관리까지 지원</p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ WHY BAEKHO ============ -->
+    <section class="sec wrap" aria-labelledby="why-title">
+      <div class="sec-head">
+        <h2 class="sec-title" id="why-title">실무 강점 4가지</h2>
+      </div>
+      <div class="grid grid-2">
+        <article class="card why-card">
+          <div class="why-top">
+            <span class="why-ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m8 15 3 3 5-6"/></svg></span>
+            <span class="bay" aria-label="강점 번호 01">01</span>
+          </div>
+          <h3>국토교통부 전자계약 원스톱 진행</h3>
+          <p>계약서 작성부터 전자서명까지 한 번에, 미리보기로 확인한 뒤 계약을 생성합니다.</p>
+        </article>
+
+        <article class="card why-card">
+          <div class="why-top">
+            <span class="why-ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
+            <span class="bay" aria-label="강점 번호 02">02</span>
+          </div>
+          <h3>건축물대장·등기부등본·입주업종 사전 권리분석</h3>
+          <p>계약 전 권리관계와 건축물 용도, 입주 가능한 업종을 먼저 확인합니다.</p>
+        </article>
+
+        <article class="card why-card">
+          <div class="why-top">
+            <span class="why-ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>
+            <span class="bay" aria-label="강점 번호 03">03</span>
+          </div>
+          <h3>남양주·하남 공장·창고 대량 매물 DB 보유</h3>
+          <p>현장 조건에 맞는 공장·창고 매물을 빠르게 추려 제안합니다.</p>
+        </article>
+
+        <article class="card why-card">
+          <div class="why-top">
+            <span class="why-ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></span>
+            <span class="bay" aria-label="강점 번호 04">04</span>
+          </div>
+          <h3>임대사업자 신고·보증보험까지 사후 관리</h3>
+          <p>계약 후 임대사업자 신고와 보증보험까지 챙깁니다.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ QUICK INQUIRY BUILDER ============ -->
+    <section class="sec wrap" aria-labelledby="inq-title">
+      <div class="sec-head">
+        <h2 class="sec-title" id="inq-title">맞춤 문의 만들기</h2>
+        <p class="sec-note">조건을 고르고 원하는 방법으로 바로 연락하세요.</p>
+      </div>
+
+      <div class="card inquiry-card">
+        <div class="inq-row">
+          <p class="inq-label" id="lbl-type">문의 유형</p>
+          <div class="choices" id="inq-type" role="group" aria-labelledby="lbl-type">
+            <button type="button" class="choice" data-value="공장·창고 구하기" aria-pressed="true">공장·창고 구하기</button>
+            <button type="button" class="choice" data-value="상가 구하기" aria-pressed="false">상가 구하기</button>
+            <button type="button" class="choice" data-value="매물 내놓기" aria-pressed="false">매물 내놓기</button>
+          </div>
+        </div>
+
+        <div class="inq-row">
+          <p class="inq-label" id="lbl-region">희망 지역</p>
+          <div class="choices" id="inq-region" role="group" aria-labelledby="lbl-region">
+            <button type="button" class="choice" data-value="남양주" aria-pressed="true">남양주</button>
+            <button type="button" class="choice" data-value="하남·미사" aria-pressed="false">하남·미사</button>
+            <button type="button" class="choice" data-value="기타" aria-pressed="false">기타</button>
+          </div>
+        </div>
+
+        <div class="inq-summary" aria-live="polite">
+          <span class="summary-tag">선택한 조건</span>
+          <p class="summary-text"><strong id="inq-type-readout">공장·창고 구하기</strong> · <strong id="inq-region-readout">남양주</strong> 조건으로 상담을 요청합니다.</p>
+        </div>
+
+        <div class="inq-actions">
+          <a class="btn btn-amber btn-lg" href="tel:010-2481-3657">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            전화 바로 연결
+          </a>
+          <a class="btn btn-kakao btn-lg" href="https://pf.kakao.com/_axlmmX/chat">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            카카오톡으로 문의
+          </a>
+        </div>
+
+        <a class="prompt-link" href="prompt:미사역 백호 부동산 홈페이지에서 맞춤 문의 조건을 골랐어요. 저장해 둔 문의 유형과 지역을 확인해서 상담해 주세요.">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4Z"/></svg>
+          선택한 조건을 백호에게 보내기
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-in">
+      <p class="foot-brand">미사역백호공인중개사사무소 · 대표 신현석</p>
+      <p class="foot-meta">경기도 하남시 미사강변도시(망월동) · <a href="tel:031-796-3657">031-796-3657</a> / <a href="tel:010-2481-3657">010-2481-3657</a></p>
+    </div>
+  </footer>
+</div>
+
+<noscript><style>.panel[hidden]{display:block !important}</style></noscript>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ================= Live background (canvas) ================= */
+  var canvas = document.getElementById('bg');
+  var ctx = canvas && canvas.getContext ? canvas.getContext('2d') : null;
+  var reduceQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches:false };
+
+  if (ctx) {
+    var W = 0, H = 0, DPR = 1;
+    var particles = [], buildings = [], G = null;
+    var spriteAmber = makeGlowSprite('245,190,90');
+    var spriteCyan = makeGlowSprite('125,211,252');
+    var raf = 0, running = false, lastTs = 0, elapsed = 0;
+    var resizeRaf = 0;
+
+    var waveDefs = [
+      { y:0.43, amp:14, f:0.0040, s:0.30, col:'56,189,248', a:0.20, lw:1.6, off:0.0 },
+      { y:0.51, amp:18, f:0.0032, s:-0.24, col:'251,191,36', a:0.26, lw:1.5, off:0.35 },
+      { y:0.59, amp:12, f:0.0050, s:0.20, col:'125,211,252', a:0.16, lw:1.3, off:0.7 }
+    ];
+
+    function makeGlowSprite(rgb){
+      var s = document.createElement('canvas');
+      s.width = 64; s.height = 64;
+      var c = s.getContext('2d');
+      var g = c.createRadialGradient(32, 32, 0, 32, 32, 32);
+      g.addColorStop(0, 'rgba(' + rgb + ',0.85)');
+      g.addColorStop(0.3, 'rgba(' + rgb + ',0.42)');
+      g.addColorStop(0.65, 'rgba(' + rgb + ',0.10)');
+      g.addColorStop(1, 'rgba(' + rgb + ',0)');
+      c.fillStyle = g;
+      c.fillRect(0, 0, 64, 64);
+      return s;
+    }
+
+    function buildParticles(){
+      var target = Math.max(26, Math.min(64, Math.round((W * H) / 24000)));
+      particles = [];
+      for (var i = 0; i < target; i++) {
+        particles.push({
+          x: Math.random() * W,
+          y: Math.random() * (H + 120),
+          r: 0.8 + Math.random() * 3.0,
+          vy: 5 + Math.random() * 14,
+          vx: (Math.random() - 0.5) * 6,
+          swayA: 6 + Math.random() * 18,
+          swayS: 0.25 + Math.random() * 0.5,
+          phase: Math.random() * Math.PI * 2,
+          twinkle: 0.4 + Math.random() * 1.1,
+          alpha: 0.10 + Math.random() * 0.20,
+          warm: Math.random() < 0.58
+        });
+      }
+    }
+
+    function buildBuildings(){
+      buildings = [];
+      var baseH = Math.min(110, Math.max(48, H * 0.11));
+      var x = -40;
+      var guard = 0;
+      while (x < W + 60 && guard < 40) {
+        guard++;
+        var w = 34 + Math.random() * 58;
+        var h = baseH * (0.35 + Math.random() * 0.95);
+        buildings.push({
+          x: x, w: w, h: h,
+          dx: w * 0.32 + 6,
+          dy: w * 0.2 + 3,
+          depth: 0.5 + Math.random() * 0.5,
+          phase: Math.random() * Math.PI * 2,
+          lights: Math.floor(Math.random() * 4)
+        });
+        x += w + (w * 0.32 + 6) + 14 + Math.random() * 44;
+      }
+    }
+
+    function buildGradients(){
+      var horizon = H * 0.68;
+      var band = ctx.createLinearGradient(0, horizon - 160, 0, horizon + 40);
+      band.addColorStop(0, 'rgba(251,191,36,0)');
+      band.addColorStop(0.64, 'rgba(251,191,36,0.10)');
+      band.addColorStop(1, 'rgba(251,191,36,0)');
+
+      var rays = ctx.createLinearGradient(0, horizon, 0, H);
+      rays.addColorStop(0, 'rgba(15,23,42,0)');
+      rays.addColorStop(0.32, 'rgba(15,23,42,0.030)');
+      rays.addColorStop(1, 'rgba(15,23,42,0.060)');
+
+      var hline = ctx.createLinearGradient(0, 0, W, 0);
+      hline.addColorStop(0, 'rgba(29,78,216,0)');
+      hline.addColorStop(0.5, 'rgba(29,78,216,0.20)');
+      hline.addColorStop(1, 'rgba(29,78,216,0)');
+
+      var waves = waveDefs.map(function(wv){
+        var g = ctx.createLinearGradient(0, 0, W, 0);
+        g.addColorStop(0, 'rgba(' + wv.col + ',0)');
+        g.addColorStop(0.25, 'rgba(' + wv.col + ',' + wv.a + ')');
+        g.addColorStop(0.75, 'rgba(' + wv.col + ',' + wv.a + ')');
+        g.addColorStop(1, 'rgba(' + wv.col + ',0)');
+        return g;
+      });
+
+      G = { horizon: horizon, band: band, rays: rays, hline: hline, waves: waves };
+    }
+
+    function resize(){
+      DPR = Math.min(window.devicePixelRatio || 1, 2);
+      W = window.innerWidth;
+      H = window.innerHeight;
+      canvas.width = Math.round(W * DPR);
+      canvas.height = Math.round(H * DPR);
+      canvas.style.width = W + 'px';
+      canvas.style.height = H + 'px';
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      buildGradients();
+      buildParticles();
+      buildBuildings();
+      draw(elapsed);
+    }
+
+    function draw(t){
+      if (!W || !H || !G) return;
+      var still = reduceQuery.matches;
+      var tt = still ? 0.8 : t;
+      var horizon = G.horizon;
+      var i;
+
+      ctx.clearRect(0, 0, W, H);
+
+      /* soft champagne wash above the horizon */
+      ctx.fillStyle = G.band;
+      ctx.fillRect(0, horizon - 160, W, 200);
+
+      /* perspective floor rays — light-slate site-plan grid on white */
+      var cx = W * 0.5, spread = W * 2.6, rays = 22;
+      ctx.strokeStyle = G.rays;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      for (i = 0; i <= rays; i++) {
+        var f = i / rays - 0.5;
+        ctx.moveTo(cx, horizon);
+        ctx.lineTo(cx + f * spread, H);
+      }
+      ctx.stroke();
+
+      /* floor cross lines flowing slowly toward the viewer */
+      var flow = tt * 0.03;
+      for (i = 0; i < 13; i++) {
+        var u = ((i / 13) + flow) % 1;
+        var y = horizon + (H - horizon) * Math.pow(u, 2.15);
+        ctx.strokeStyle = 'rgba(15,23,42,' + (0.016 + 0.050 * u).toFixed(3) + ')';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(W, y);
+        ctx.stroke();
+      }
+
+      /* wireframe warehouse skyline in royal-navy ink standing on the horizon */
+      for (i = 0; i < buildings.length; i++) {
+        var b = buildings[i];
+        var shift = still ? 0 : Math.sin(t * 0.18 + b.phase) * 3;
+        var bx = b.x + shift;
+        var by = horizon + 1;
+        var bw = b.w, bh = b.h, bdx = b.dx, bdy = b.dy;
+
+        ctx.fillStyle = 'rgba(29,78,216,' + (0.040 * b.depth + 0.016).toFixed(3) + ')';
+        ctx.beginPath();
+        ctx.moveTo(bx, by); ctx.lineTo(bx + bw, by); ctx.lineTo(bx + bw, by - bh); ctx.lineTo(bx, by - bh);
+        ctx.closePath(); ctx.fill();
+
+        ctx.fillStyle = 'rgba(15,23,42,' + (0.036 * b.depth + 0.014).toFixed(3) + ')';
+        ctx.beginPath();
+        ctx.moveTo(bx + bw, by); ctx.lineTo(bx + bw + bdx, by - bdy); ctx.lineTo(bx + bw + bdx, by - bh - bdy); ctx.lineTo(bx + bw, by - bh);
+        ctx.closePath(); ctx.fill();
+
+        ctx.fillStyle = 'rgba(56,189,248,' + (0.040 * b.depth + 0.015).toFixed(3) + ')';
+        ctx.beginPath();
+        ctx.moveTo(bx, by - bh); ctx.lineTo(bx + bw, by - bh); ctx.lineTo(bx + bw + bdx, by - bh - bdy); ctx.lineTo(bx + bdx, by - bh - bdy);
+        ctx.closePath(); ctx.fill();
+
+        ctx.strokeStyle = 'rgba(29,78,216,' + (0.10 + 0.16 * b.depth).toFixed(3) + ')';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(bx, by); ctx.lineTo(bx, by - bh); ctx.lineTo(bx + bw, by - bh); ctx.lineTo(bx + bw, by);
+        ctx.moveTo(bx, by - bh); ctx.lineTo(bx + bdx, by - bh - bdy); ctx.lineTo(bx + bw + bdx, by - bh - bdy); ctx.lineTo(bx + bw, by - bh);
+        ctx.moveTo(bx + bw + bdx, by - bh - bdy); ctx.lineTo(bx + bw + bdx, by - bdy); ctx.lineTo(bx + bw, by);
+        ctx.stroke();
+
+        for (var li = 0; li < b.lights; li++) {
+          var lx = bx + bw * (0.16 + li * 0.23);
+          var ly = by - bh * (0.34 + (li % 2) * 0.24);
+          var tw = still ? 0.8 : 0.55 + 0.45 * Math.sin(t * 0.7 + b.phase + li * 1.7);
+          ctx.fillStyle = 'rgba(217,119,6,' + ((0.16 + 0.22 * b.depth) * tw).toFixed(3) + ')';
+          ctx.fillRect(lx, ly, 4, 3);
+        }
+      }
+
+      /* glowing horizon line */
+      ctx.strokeStyle = G.hline;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(0, horizon + 0.5);
+      ctx.lineTo(W, horizon + 0.5);
+      ctx.stroke();
+
+      /* soft flowing pastel sky-blue & champagne-gold light waves (multiply on white) */
+      ctx.save();
+      ctx.globalCompositeOperation = 'multiply';
+      for (i = 0; i < waveDefs.length; i++) {
+        var wv = waveDefs[i];
+        var baseY = H * wv.y;
+        ctx.strokeStyle = G.waves[i];
+        ctx.lineWidth = wv.lw;
+        ctx.beginPath();
+        var step = 14;
+        for (var x = -step; x <= W + step; x += step) {
+          var wy = baseY
+            + Math.sin(x * wv.f + tt * wv.s + wv.off * 6.283) * wv.amp
+            + Math.sin(x * wv.f * 2.3 - tt * wv.s * 1.6 + wv.off * 3.1) * wv.amp * 0.35;
+          if (x === -step) ctx.moveTo(x, wy); else ctx.lineTo(x, wy);
+        }
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      /* gently drifting soft-glow champagne & sky-blue particles */
+      ctx.save();
+      var range = H + 120;
+      var span = W + 80;
+      for (i = 0; i < particles.length; i++) {
+        var p = particles[i];
+        var py = H + 60 - (((p.y + 60) + tt * p.vy) % range);
+        var raw = p.x + tt * p.vx + Math.sin(tt * p.swayS + p.phase) * p.swayA;
+        var px = ((raw % span) + span) % span - 40;
+        var twk = 0.55 + 0.45 * Math.sin(tt * p.twinkle + p.phase);
+        ctx.globalAlpha = Math.max(0.04, Math.min(1, p.alpha * twk));
+        var size = p.r * 9;
+        ctx.drawImage(p.warm ? spriteAmber : spriteCyan, px - size / 2, py - size / 2, size, size);
+      }
+      ctx.restore();
+    }
+
+    function loop(now){
+      if (!running) return;
+      if (!lastTs) lastTs = now;
+      var dt = Math.min(0.05, (now - lastTs) / 1000);
+      lastTs = now;
+      elapsed += dt;
+      draw(elapsed);
+      raf = window.requestAnimationFrame(loop);
+    }
+
+    function start(){
+      if (running) return;
+      if (reduceQuery.matches) { draw(0); return; }
+      running = true;
+      lastTs = 0;
+      raf = window.requestAnimationFrame(loop);
+    }
+
+    function stop(){
+      running = false;
+      if (raf) window.cancelAnimationFrame(raf);
+      raf = 0;
+    }
+
+    window.addEventListener('resize', function(){
+      if (resizeRaf) window.cancelAnimationFrame(resizeRaf);
+      resizeRaf = window.requestAnimationFrame(function(){ resizeRaf = 0; resize(); });
+    }, { passive: true });
+
+    document.addEventListener('visibilitychange', function(){
+      if (document.hidden) stop(); else start();
+    });
+
+    if (reduceQuery.addEventListener) {
+      reduceQuery.addEventListener('change', function(){ stop(); start(); });
+    } else if (reduceQuery.addListener) {
+      reduceQuery.addListener(function(){ stop(); start(); });
+    }
+
+    resize();
+    if (!document.hidden) start(); else draw(0);
+  }
+
+  /* ================= Shared storage helpers ================= */
+  function loadValue(key, fallback){
+    try {
+      var v = window.localStorage.getItem(key);
+      return v === null ? fallback : v;
+    } catch (e) { return fallback; }
+  }
+  function saveValue(key, val){
+    try { window.localStorage.setItem(key, val); } catch (e) {}
+  }
+
+  /* ================= Category tabs ================= */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('[role="tabpanel"]'));
+
+  function activateTab(tab, focus){
+    tabs.forEach(function(t){
+      var on = t === tab;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+    });
+    var controls = tab.getAttribute('aria-controls');
+    panels.forEach(function(p){ p.hidden = p.id !== controls; });
+    try { window.sessionStorage.setItem('baekho.tab', tab.id); } catch (e) {}
+    if (focus) tab.focus();
+  }
+
+  tabs.forEach(function(tab, idx){
+    tab.addEventListener('click', function(){ activateTab(tab, false); });
+    tab.addEventListener('keydown', function(e){
+      var ni = null;
+      if (e.key === 'ArrowRight') ni = (idx + 1) % tabs.length;
+      else if (e.key === 'ArrowLeft') ni = (idx - 1 + tabs.length) % tabs.length;
+      else if (e.key === 'Home') ni = 0;
+      else if (e.key === 'End') ni = tabs.length - 1;
+      if (ni !== null) { e.preventDefault(); activateTab(tabs[ni], true); }
+    });
+  });
+
+  (function restoreTab(){
+    var saved = null;
+    try { saved = window.sessionStorage.getItem('baekho.tab'); } catch (e) {}
+    if (!saved) return;
+    var el = document.getElementById(saved);
+    if (el && tabs.indexOf(el) !== -1) activateTab(el, false);
+  })();
+
+  /* ================= Spec checklist ================= */
+  Array.prototype.forEach.call(document.querySelectorAll('.check-item'), function(btn){
+    var key = 'check.' + btn.getAttribute('data-check');
+    btn.setAttribute('aria-pressed', loadValue(key, '0') === '1' ? 'true' : 'false');
+    btn.addEventListener('click', function(){
+      var next = btn.getAttribute('aria-pressed') !== 'true';
+      btn.setAttribute('aria-pressed', next ? 'true' : 'false');
+      saveValue(key, next ? '1' : '0');
+    });
+  });
+
+  /* ================= Quick inquiry builder ================= */
+  var typeGroup = document.getElementById('inq-type');
+  var regionGroup = document.getElementById('inq-region');
+  var typeBtns = typeGroup ? Array.prototype.slice.call(typeGroup.querySelectorAll('.choice')) : [];
+  var regionBtns = regionGroup ? Array.prototype.slice.call(regionGroup.querySelectorAll('.choice')) : [];
+  var typeReadout = document.getElementById('inq-type-readout');
+  var regionReadout = document.getElementById('inq-region-readout');
+
+  var inqType = loadValue('inquiry.type', typeBtns.length ? typeBtns[0].getAttribute('data-value') : '');
+  var inqRegion = loadValue('inquiry.region', regionBtns.length ? regionBtns[0].getAttribute('data-value') : '');
+
+  function hasValue(btns, value){
+    for (var i = 0; i < btns.length; i++) if (btns[i].getAttribute('data-value') === value) return true;
+    return false;
+  }
+  if (typeBtns.length && !hasValue(typeBtns, inqType)) inqType = typeBtns[0].getAttribute('data-value');
+  if (regionBtns.length && !hasValue(regionBtns, inqRegion)) inqRegion = regionBtns[0].getAttribute('data-value');
+
+  function paintGroup(btns, value){
+    btns.forEach(function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-value') === value ? 'true' : 'false');
+    });
+  }
+  function renderInquiry(){
+    paintGroup(typeBtns, inqType);
+    paintGroup(regionBtns, inqRegion);
+    if (typeReadout) typeReadout.textContent = inqType;
+    if (regionReadout) regionReadout.textContent = inqRegion;
+  }
+
+  typeBtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      inqType = b.getAttribute('data-value');
+      saveValue('inquiry.type', inqType);
+      renderInquiry();
+    });
+  });
+  regionBtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      inqRegion = b.getAttribute('data-value');
+      saveValue('inquiry.region', inqRegion);
+      renderInquiry();
+    });
+  });
+  renderInquiry();
+})();
+</script>
+</body>
+</html>
