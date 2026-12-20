@@ -1397,6 +1397,15 @@ html.modal-open, html.modal-open body{overflow:hidden}
   function onQueryChange(){
     state.query = qInput.value;
     qClear.hidden = qInput.value.length === 0;
+    /* a new search from the hero bar looks across every region and type */
+    if (qInput.value.trim() !== '' && (state.region !== 'all' || state.type !== '전체')) {
+      state.region = 'all';
+      state.type = '전체';
+      saveSession('baekho.region', 'all');
+      saveSession('baekho.type', '전체');
+      paintTypeChips();
+      renderRegion();
+    }
     applyFilters();
   }
   qInput.addEventListener('input', onQueryChange);
