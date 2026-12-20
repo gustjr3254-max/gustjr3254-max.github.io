@@ -1208,7 +1208,7 @@ html.modal-open, html.modal-open body{overflow:hidden}
       it.title, it.type, r.name, r.desc, it.area,
       it.specs.map(function(s){ return s.join(' '); }).join(' '),
       it.points.join(' ')
-    ].join(' ').toLowerCase();
+    ].join(' ').toLowerCase().replace(/\s+/g, '');
   });
 
   /* =========================================================
@@ -1358,7 +1358,7 @@ html.modal-open, html.modal-open body{overflow:hidden}
   })();
 
   function applyFilters(){
-    var q = state.query.trim().toLowerCase();
+    var q = state.query.trim().toLowerCase().replace(/\s+/g, '');
     var shown = 0;
     cards.forEach(function(card){
       var it = BY_ID[card.getAttribute('data-id')];
