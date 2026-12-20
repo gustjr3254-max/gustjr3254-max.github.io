@@ -692,10 +692,11 @@ html.modal-open, html.modal-open body{overflow:hidden}
             </div>
             <button type="submit" class="search-go">매물 찾기</button>
           </div>
-          <div class="type-chips" role="group" aria-label="공장·창고 유형 필터">
+          <div class="type-chips" role="group" aria-label="매물 유형 필터">
             <button type="button" class="tchip" data-type="전체" aria-pressed="true">전체</button>
             <button type="button" class="tchip" data-type="창고" aria-pressed="false">창고</button>
             <button type="button" class="tchip" data-type="공장" aria-pressed="false">공장</button>
+            <button type="button" class="tchip" data-type="상가" aria-pressed="false">상가</button>
           </div>
         </form>
       </div>
@@ -1332,7 +1333,7 @@ html.modal-open, html.modal-open body{overflow:hidden}
       title:'오남읍 오남리 583-5 나동 공장',
       price:{ kind:'월세', deposit:'3,000만', monthly:'250만' },
       area:'연 245.23㎡ · 대 1,148㎡',
-      specs:[['연면적','245.23㎡'],['대지면적','1,148㎡'],['도로명','남양주시 오남읍 양지로 107-10'],['권역','오남 · 제조·공장'],['유형','공장']],
+      specs:[['연면적','245.23㎡'],['대지면적','1,148㎡'],['층','지상 1층'],['도로명','남양주시 오남읍 양지로 107-10'],['권역','오남 · 제조·공장'],['유형','공장']],
       points:['대지 1,148㎡ 넓은 마당','제조·공장 용도','상하차·야적 공간 여유'],
       note:'넓은 대지 위 공장동으로, 제조·소규모 생산과 상하차·야적이 필요한 사업에 맞습니다.'
     },
@@ -1341,7 +1342,7 @@ html.modal-open, html.modal-open body{overflow:hidden}
       title:'진건읍 배양리 475-1 창고',
       price:{ kind:'월세', deposit:'1억 5,000만', monthly:'950만' },
       area:'연 701.66㎡ · 대 1,171㎡',
-      specs:[['연면적','701.66㎡'],['대지면적','1,171㎡'],['도로명','남양주시 진건읍 고재로 5'],['권역','진건·배양 · 물류·대형창고'],['유형','창고']],
+      specs:[['연면적','701.66㎡'],['대지면적','1,171㎡'],['층','지상 1층'],['도로명','남양주시 진건읍 고재로 5'],['권역','진건·배양 · 물류·대형창고'],['유형','창고']],
       points:['대지 1,171㎡','대형 화물차량 진입','물류·대형 창고'],
       note:'배양리 물류 권역의 대지형 창고로 대형 화물차량 진입이 가능합니다.'
     },
@@ -1350,7 +1351,7 @@ html.modal-open, html.modal-open body{overflow:hidden}
       title:'진건읍 배양리 513-1 창고',
       price:{ kind:'월세', deposit:'1억', monthly:'700만' },
       area:'연 1,048.40㎡ · 대 947㎡',
-      specs:[['연면적','1,048.40㎡'],['대지면적','947㎡'],['도로명','남양주시 진건읍 고재로 36'],['권역','진건·배양 · 물류·대형창고'],['유형','창고']],
+      specs:[['연면적','1,048.40㎡'],['대지면적','947㎡'],['층','지상 2층 (1~2층)'],['도로명','남양주시 진건읍 고재로 36'],['권역','진건·배양 · 물류·대형창고'],['유형','창고']],
       points:['연면적 1,048.40㎡ 대형 창고','화장실 2개','대형 화물차량 진입'],
       note:'배양리 일대에서 33개 중개사가 동시에 게재한 남양주 최다 관심 매물입니다.'
     },
@@ -1359,7 +1360,7 @@ html.modal-open, html.modal-open body{overflow:hidden}
       title:'와부읍 월문리 309-9 1층 일부 창고',
       price:{ kind:'월세', deposit:'2,300만', monthly:'230만' },
       area:'연 461.36㎡ · 대 793㎡',
-      specs:[['연면적','461.36㎡'],['대지면적','793㎡'],['사용 부분','1층 일부 (전용 231.4㎡)'],['도로명','남양주시 와부읍 수레로 460-41'],['권역','와부·월문 · 근린·유통창고'],['유형','창고']],
+      specs:[['연면적','461.36㎡'],['대지면적','793㎡'],['층','지상 1층 일부'],['사용 부분','1층 일부 (전용 231.4㎡)'],['도로명','남양주시 와부읍 수레로 460-41'],['권역','와부·월문 · 근린·유통창고'],['유형','창고']],
       points:['1층 단독 출입','1층 일부 전용 231.4㎡','근린·유통 창고'],
       note:'건물 1층 일부를 사용하는 창고로 1층 단독 출입이 가능해 소규모 화물 동선에 적합합니다.'
     }
@@ -1405,11 +1406,16 @@ html.modal-open, html.modal-open body{overflow:hidden}
   var savedRegion = loadSession('baekho.region', 'all');
   if (savedRegion !== 'all' && !REGIONS[savedRegion]) savedRegion = 'all';
   var savedType = loadSession('baekho.type', '전체');
-  var VALID_TYPES = ['전체', '창고', '공장'];
+  var VALID_TYPES = ['전체', '창고', '공장', '상가'];
   if (VALID_TYPES.indexOf(savedType) === -1) savedType = '전체';
   var savedCategory = loadSession('baekho.listingTab', 'factory');
   if (savedCategory !== 'factory' && savedCategory !== 'store') savedCategory = 'factory';
   if (savedRegion === 'misa') savedCategory = 'store';
+  if (savedType === '상가') savedCategory = 'store';
+  if (savedCategory === 'store') {
+    savedType = '상가';
+    if (savedRegion !== 'all' && savedRegion !== 'misa') savedRegion = 'all';
+  }
 
   var state = { region: savedRegion, type: savedType, query: '', category: savedCategory };
 
@@ -1424,10 +1430,17 @@ html.modal-open, html.modal-open body{overflow:hidden}
     if (region !== 'all' && !REGIONS[region]) region = 'all';
     state.region = region;
     /* 하남 권역은 상가 창, 남양주 권역은 공장·창고 창으로 이어서 보여 준다 */
-    if (region === 'misa') state.category = 'store';
-    else if (region !== 'all' && state.category === 'store') state.category = 'factory';
+    if (region === 'misa') {
+      state.category = 'store';
+      state.type = '상가';
+    } else if (region !== 'all' && state.category === 'store') {
+      state.category = 'factory';
+      if (state.type === '상가') state.type = '전체';
+    }
     saveSession('baekho.region', region);
     saveSession('baekho.listingTab', state.category);
+    saveSession('baekho.type', state.type);
+    paintTypeChips();
     renderRegion();
     renderCategory();
     applyFilters();
@@ -1516,7 +1529,20 @@ html.modal-open, html.modal-open body{overflow:hidden}
   function setCategory(category, opts){
     if (category !== 'factory' && category !== 'store') category = 'factory';
     state.category = category;
+    if (category === 'store') {
+      state.type = '상가';
+      /* 상가 창은 공장·창고 권역 하나에 묶이지 않도록 전체 권역 또는 하남(미사)으로 맞춘다 */
+      if (state.region !== 'all' && state.region !== 'misa') {
+        state.region = 'all';
+        saveSession('baekho.region', 'all');
+        renderRegion();
+      }
+    } else if (state.type === '상가') {
+      state.type = '전체';
+    }
     saveSession('baekho.listingTab', category);
+    saveSession('baekho.type', state.type);
+    paintTypeChips();
     renderCategory();
     applyFilters();
     if (opts && opts.focusTab) {
@@ -1613,12 +1639,41 @@ html.modal-open, html.modal-open body{overflow:hidden}
   }
   typeChips.forEach(function(b){
     b.addEventListener('click', function(){
-      state.type = b.getAttribute('data-type');
-      saveSession('baekho.type', state.type);
-      paintTypeChips();
-      applyFilters();
+      var picked = b.getAttribute('data-type');
+      var switched = false;
+      if (picked === '상가') {
+        /* 상가 유형은 상가 전용 창(1:1 맞춤 브리핑)으로 바로 연결한다 */
+        state.type = '상가';
+        saveSession('baekho.type', state.type);
+        switched = state.category !== 'store';
+        setCategory('store');
+      } else {
+        state.type = picked;
+        saveSession('baekho.type', state.type);
+        if (state.category === 'store') {
+          /* 상가 창에서 공장·창고 유형을 누르면 공장·창고 창으로 돌아간다 */
+          if (state.region === 'misa') {
+            state.region = 'all';
+            saveSession('baekho.region', 'all');
+            renderRegion();
+          }
+          switched = true;
+          setCategory('factory');
+        } else {
+          paintTypeChips();
+          applyFilters();
+        }
+      }
+      if (switched) scrollToListings();
     });
   });
+  function scrollToListings(){
+    var target = document.getElementById('listings');
+    if (target && target.scrollIntoView) {
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    }
+  }
 
   var qInput = document.getElementById('q');
   var qClear = document.getElementById('q-clear');
@@ -1652,11 +1707,7 @@ html.modal-open, html.modal-open body{overflow:hidden}
   searchForm.addEventListener('submit', function(e){
     e.preventDefault();
     onQueryChange();
-    var target = document.getElementById('listings');
-    if (target && target.scrollIntoView) {
-      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-    }
+    scrollToListings();
   });
 
   function resetAll(){
@@ -1677,11 +1728,7 @@ html.modal-open, html.modal-open body{overflow:hidden}
   if (emptyStore) {
     emptyStore.addEventListener('click', function(){
       setCategory('store', { focusTab: true });
-      var target = document.getElementById('listings');
-      if (target && target.scrollIntoView) {
-        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-      }
+      scrollToListings();
     });
   }
 
