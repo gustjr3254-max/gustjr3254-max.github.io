@@ -137,6 +137,7 @@
   --gold-hi:#C59328;
   --gold-bright:#E2B95A;
   --gold-text:#8A6508;
+  --gold-title:#AD7A08;
   --gold-soft:rgba(184,134,11,.10);
   --gold-line:rgba(184,134,11,.38);
   --gold-grad:linear-gradient(180deg,#F4DB9B 0%,#DFB65E 52%,#C59328 100%);
@@ -285,7 +286,7 @@ button,a{-webkit-tap-highlight-color:transparent}
   margin:0 0 18px; text-wrap:balance; color:var(--text);
   text-shadow:0 1px 0 rgba(255,255,255,.65);
 }
-.hero-title .hl{color:var(--gold)}
+.hero-title .hl{color:var(--gold-title)}
 @media (min-width:900px){ .hero-title{font-size:clamp(2.3rem, 3.7vw, 3.5rem)} }
 .hero-sub{
   margin:0 0 14px; max-width:60ch;
@@ -410,7 +411,7 @@ button,a{-webkit-tap-highlight-color:transparent}
   font-size:clamp(1.65rem,3.8vw,2.45rem); line-height:1.22; letter-spacing:.005em;
   margin:0 0 8px; color:var(--text); text-wrap:balance;
 }
-.sec-title .hl{color:var(--gold)}
+.sec-title .hl{color:var(--gold-title)}
 .sec-lead{margin:0; color:var(--muted); font-size:.98rem; line-height:1.6; text-wrap:pretty}
 .card{
   position:relative; background:var(--panel); border:1px solid var(--line);
@@ -572,7 +573,7 @@ button,a{-webkit-tap-highlight-color:transparent}
   margin:0; font-family:var(--font-display); font-weight:400;
   font-size:clamp(1.35rem,3.2vw,1.85rem); line-height:1.25; color:var(--text); word-break:keep-all;
 }
-.store-title .hl{color:var(--gold)}
+.store-title .hl{color:var(--gold-title)}
 .store-lead{margin:0; max-width:70ch; color:var(--text-2); font-size:.96rem; line-height:1.62; font-weight:500; text-wrap:pretty; word-break:keep-all}
 .match-grid{display:grid; gap:10px; grid-template-columns:minmax(0,1fr); margin-bottom:14px}
 @media (min-width:720px){ .match-grid{grid-template-columns:repeat(3,minmax(0,1fr))} }
