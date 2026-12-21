@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#070D19">
+<meta name="theme-color" content="#162D59">
 <meta name="color-scheme" content="dark">
 <meta name="description" content="미사역백호공인중개사사무소(대표 공인중개사 신현석) — 하남시·남양주시 공장·창고·상가 전문 중개. 계약전력·진입도로·2종근생 등 계약 전 체크포인트와 권역별 입지 비교, 대표 매물 안내.">
 <link rel="canonical" href="https://gustjr3254-max.github.io/">
@@ -107,7 +107,8 @@
   1) A logistics control tower at night: deep navy deck (#0B1120), blueprint grid, amber and cyan route trails, metric boards in condensed numerals.
   2) A concrete loading dock at dawn: raw grey concrete, steel shutters, hazard-amber dock numbering.
   3) A broker's glass conference room above the Han River: dark oak, brass inlay, glass reflections.
-  Chosen: (1) — a dark-navy night skyline. Ground: deep navy night (#070D19~#0E1930) with a fixed
+  Chosen: (1) — a dark-navy night skyline. Ground: deep sapphire → deep teal → deep navy night
+  (#162D59 → #143C50 → #103548 → #0E1F3A, raised one step in lightness and saturation so the layers read), with a fixed
   whole-page particle canvas (#ambient-canvas: gold/amber/teal/cyan flowing light particles, soft bokeh,
   occasional shooting streaks, scroll parallax). The hero is a live <canvas> night skyline (#hero-canvas):
   Misa riverside high-rise towers, Hanam/Namyangju modern logistics roofs in 3 depth layers with mouse/
@@ -126,7 +127,7 @@
   --line-2:rgba(148,163,184,.30);
   --text:#F1F5F9;
   --text-2:#CBD5E1;
-  --muted:#94A3B8;
+  --muted:#9FB0C4;
   --amber:#F59E0B;
   --amber-hi:#FBBF24;
   --amber-soft:rgba(245,158,11,.12);
@@ -152,15 +153,15 @@ html{
   -webkit-text-size-adjust:100%;
   overflow-x:hidden; overflow-x:clip;
   scroll-behavior:smooth; scroll-padding-top:112px;
-  background:#070D19;
+  background:#142B57;
 }
 @media (min-width:900px){ html{ scroll-padding-top:80px } }
 body{
   margin:0; min-height:100vh; color:var(--text);
   background:
-    radial-gradient(120% 70% at 80% 0%, rgba(22,48,92,.38) 0%, rgba(22,48,92,0) 60%),
-    radial-gradient(100% 60% at 8% 100%, rgba(18,58,72,.30) 0%, rgba(18,58,72,0) 62%),
-    linear-gradient(180deg,#070D19 0%,#0A1226 42%,#0E1930 100%);
+    radial-gradient(120% 70% at 80% 0%, rgba(56,118,198,.34) 0%, rgba(56,118,198,0) 60%),
+    radial-gradient(100% 60% at 8% 100%, rgba(24,124,136,.34) 0%, rgba(24,124,136,0) 62%),
+    linear-gradient(180deg,#162D59 0%,#143A5C 18%,#143C50 42%,#103548 68%,#0E1F3A 100%);
   font-family:var(--font-body); font-size:16px; line-height:1.6;
   -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
   overflow-x:hidden; overflow-x:clip;
@@ -181,7 +182,7 @@ button,a{-webkit-tap-highlight-color:transparent}
 /* ---------- top navigation (sticky) ---------- */
 .topbar{
   position:sticky; top:0; z-index:40;
-  background:rgba(11,17,32,.84);
+  background:rgba(14,27,55,.80);
   -webkit-backdrop-filter:blur(16px) saturate(1.25);
   backdrop-filter:blur(16px) saturate(1.25);
   border-bottom:1px solid var(--line);
@@ -232,17 +233,17 @@ button,a{-webkit-tap-highlight-color:transparent}
   min-height:clamp(610px, 92svh, 930px);
   padding:clamp(34px,6vw,76px) 0 clamp(34px,5vw,64px);
   background:
-    radial-gradient(70% 55% at 80% 14%, rgba(56,189,248,.16), transparent 65%),
-    radial-gradient(56% 50% at 10% 92%, rgba(245,158,11,.13), transparent 68%);
+    radial-gradient(70% 55% at 80% 14%, rgba(56,189,248,.24), transparent 66%),
+    radial-gradient(56% 50% at 10% 92%, rgba(245,158,11,.20), transparent 68%);
   border-bottom:1px solid var(--line);
 }
 #hero-canvas{position:absolute; inset:0; width:100%; height:100%; display:block; z-index:0; pointer-events:none}
 .hero-shade{
   position:absolute; inset:0; z-index:1; pointer-events:none;
-  background:linear-gradient(90deg, rgba(5,10,22,.94) 0%, rgba(6,12,26,.74) 44%, rgba(6,12,26,.18) 100%);
+  background:linear-gradient(90deg, rgba(6,14,34,.90) 0%, rgba(8,18,42,.62) 42%, rgba(8,18,42,.24) 68%, rgba(8,18,42,.06) 100%);
 }
 @media (max-width:759px){
-  .hero-shade{background:linear-gradient(180deg, rgba(5,10,22,.84) 0%, rgba(5,10,22,.62) 40%, rgba(5,10,22,.32) 70%, rgba(5,10,22,.56) 100%)}
+  .hero-shade{background:linear-gradient(180deg, rgba(6,14,34,.78) 0%, rgba(6,14,34,.50) 36%, rgba(6,14,34,.18) 64%, rgba(5,12,30,.42) 100%)}
 }
 .hero .wrap{position:relative; z-index:2; min-width:0}
 .hero-grid{display:grid; grid-template-columns:minmax(0,1fr); gap:26px; align-items:center; min-width:0}
@@ -1345,7 +1346,7 @@ html.modal-open, html.modal-open body{overflow:hidden}
         parts.push({
           x: rnd(-20, AW + 20),
           y: rnd(-20, AH + 20),
-          r: rnd(1.0, 2.3) * (0.72 + depth * 0.45),
+          r: rnd(1.05, 2.45) * (0.72 + depth * 0.45),
           depth: depth,
           vx: rnd(4, 14) * depth,
           vy: rnd(-7, 2) * depth,
@@ -1367,7 +1368,7 @@ html.modal-open, html.modal-open body{overflow:hidden}
           ph: rnd(0, Math.PI * 2),
           tw: rnd(0.18, 0.45),
           key: Math.random() < 0.56 ? 'gold' : (Math.random() < 0.5 ? 'teal' : 'cyan'),
-          a: rnd(0.045, 0.095)
+          a: rnd(0.06, 0.125)
         });
       }
       shots = [];
@@ -1406,9 +1407,9 @@ html.modal-open, html.modal-open body{overflow:hidden}
         var tw = 0.58 + 0.42 * Math.sin(t * p.tw + p.ph);
         var gs = p.r * (8.5 + 2.5 * p.depth);
         var sp = SPR[p.key];
-        actx.globalAlpha = (0.34 + 0.34 * tw) * (0.65 + 0.35 * p.depth);
+        actx.globalAlpha = (0.42 + 0.38 * tw) * (0.68 + 0.34 * p.depth);
         actx.drawImage(sp.s, x - gs / 2, y - gs / 2, gs, gs);
-        actx.globalAlpha = 0.55 + 0.35 * tw;
+        actx.globalAlpha = 0.62 + 0.36 * tw;
         actx.fillStyle = 'rgba(' + sp.rgb + ',1)';
         actx.beginPath();
         actx.arc(x, y, p.r, 0, Math.PI * 2);
@@ -1447,16 +1448,16 @@ html.modal-open, html.modal-open body{overflow:hidden}
         var srgb = SPR[s.key].rgb;
         var grad = actx.createLinearGradient(tx, ty, hx, hy);
         grad.addColorStop(0, 'rgba(' + srgb + ',0)');
-        grad.addColorStop(0.75, 'rgba(' + srgb + ',' + (0.5 * fade).toFixed(3) + ')');
-        grad.addColorStop(1, 'rgba(255,250,235,' + (0.9 * fade).toFixed(3) + ')');
+        grad.addColorStop(0.75, 'rgba(' + srgb + ',' + (0.62 * fade).toFixed(3) + ')');
+        grad.addColorStop(1, 'rgba(255,250,235,' + (0.95 * fade).toFixed(3) + ')');
         actx.strokeStyle = grad;
-        actx.lineWidth = 1.8;
+        actx.lineWidth = 2.0;
         actx.lineCap = 'round';
         actx.beginPath();
         actx.moveTo(tx, ty);
         actx.lineTo(hx, hy);
         actx.stroke();
-        actx.globalAlpha = 0.85 * fade;
+        actx.globalAlpha = 0.92 * fade;
         actx.drawImage(SPR[s.key].s, hx - 11, hy - 11, 22, 22);
       }
       actx.globalAlpha = 1;
@@ -1581,7 +1582,7 @@ html.modal-open, html.modal-open body{overflow:hidden}
         var cols = Math.floor((bw - 6) / colGap);
         var rows = Math.floor((bh - 10) / rowGap);
         if (cols > 0 && rows > 0) {
-          var litP = 0.18 + rand() * 0.30;
+          var litP = 0.22 + rand() * 0.32;
           var startX = bx + (bw - cols * colGap) / 2 + 0.8;
           var startY = topY + 6;
           for (var r0 = 0; r0 < rows; r0++) {
@@ -1704,7 +1705,7 @@ html.modal-open, html.modal-open body{overflow:hidden}
           var rowGap2 = mobile ? 7.6 : 8.4;
           var cols2 = Math.floor((bw - 6) / colGap2);
           var rows2 = Math.floor((bh - 8) / rowGap2);
-          var litP2 = 0.20 + rand() * 0.28;
+          var litP2 = 0.24 + rand() * 0.30;
           var sx2 = bx + (bw - cols2 * colGap2) / 2 + 0.8;
           var sy2 = topY + 6;
           for (var r2 = 0; r2 < rows2; r2++) {
@@ -1790,7 +1791,7 @@ html.modal-open, html.modal-open body{overflow:hidden}
         var rows = Math.max(1, Math.floor((bh - 6) / 9));
         for (var r0 = 0; r0 < rows; r0++) {
           for (var c0 = 0; c0 < cols; c0++) {
-            if (rand() > 0.2) continue;
+            if (rand() > 0.24) continue;
             var wx = bx + 9 + c0 * 13;
             var wy = topY + 5 + r0 * 9;
             var wk = pickWinColor(rand, 0.72);
@@ -1821,9 +1822,9 @@ html.modal-open, html.modal-open body{overflow:hidden}
       var lw = HW + pad * 2;
       var lh = HH + 40;
       var defs = [
-        { id: 0, seed: 4217, base: heroWaterY - 4, factor: 0.045, mouse: 8,  drift: 2.4, color: '#0A1630', edge: 'rgba(125,211,252,0.16)', winAlpha: 0.62, draw: drawTowers },
-        { id: 1, seed: 9133, base: heroWaterY + 1, factor: 0.085, mouse: 15, drift: 4.0, color: '#071126', edge: 'rgba(56,189,248,0.17)', winAlpha: 0.78, draw: drawMixed },
-        { id: 2, seed: 1777, base: heroWaterY + 5, factor: 0.14,  mouse: 24, drift: 5.5, color: '#040A16', edge: 'rgba(251,191,36,0.14)', winAlpha: 0.9,  draw: drawIndustrial }
+        { id: 0, seed: 4217, base: heroWaterY - 4, factor: 0.045, mouse: 8,  drift: 2.4, color: '#0C1D44', edge: 'rgba(125,211,252,0.34)', winAlpha: 0.74, draw: drawTowers },
+        { id: 1, seed: 9133, base: heroWaterY + 1, factor: 0.085, mouse: 15, drift: 4.0, color: '#081632', edge: 'rgba(56,189,248,0.36)', winAlpha: 0.88, draw: drawMixed },
+        { id: 2, seed: 1777, base: heroWaterY + 5, factor: 0.14,  mouse: 24, drift: 5.5, color: '#040D1F', edge: 'rgba(251,191,36,0.34)', winAlpha: 0.98, draw: drawIndustrial }
       ];
       heroLayers = [];
       for (var i = 0; i < defs.length; i++) {
@@ -1838,7 +1839,7 @@ html.modal-open, html.modal-open body{overflow:hidden}
         });
       }
       heroRipples = [];
-      var rcount = heroMobile ? 26 : 46;
+      var rcount = heroMobile ? 30 : 54;
       for (var r = 0; r < rcount; r++) {
         var depthP = Math.pow(Math.random(), 1.4);
         var ry = heroWaterY + 6 + depthP * Math.max(10, HH - heroWaterY - 12);
@@ -1848,7 +1849,7 @@ html.modal-open, html.modal-open body{overflow:hidden}
         heroRipples.push({
           x: rnd(0, HW),
           y: ry,
-          w: rnd(heroMobile ? 16 : 22, heroMobile ? 46 : 68) * (0.75 + depthP * 0.6),
+          w: rnd(heroMobile ? 18 : 26, heroMobile ? 52 : 80) * (0.75 + depthP * 0.6),
           h: rnd(5, 10) + depthP * 5,
           key: key,
           ph: rnd(0, Math.PI * 2),
@@ -1867,6 +1868,42 @@ html.modal-open, html.modal-open body{overflow:hidden}
       var waterY = heroWaterY;
       var layerDx = [];
 
+      /* --- horizon glow behind the skyline: amber/gold + teal bloom --- */
+      var pulse = 0.86 + 0.14 * Math.sin(t * 0.55);
+      var glowR = Math.max(HW * (mobile ? 0.62 : 0.46), 240);
+      var warmX = HW * (mobile ? 0.74 : 0.70);
+      var coolX = HW * (mobile ? 0.20 : 0.24);
+      var skyTop = Math.max(0, waterY - glowR);
+      var skyH = Math.min(HH, waterY) - skyTop;
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      if (skyH > 0) {
+        var warm = ctx.createRadialGradient(warmX, waterY, 0, warmX, waterY, glowR);
+        warm.addColorStop(0, 'rgba(255,196,94,' + (0.36 * pulse).toFixed(3) + ')');
+        warm.addColorStop(0.28, 'rgba(251,166,64,' + (0.20 * pulse).toFixed(3) + ')');
+        warm.addColorStop(0.60, 'rgba(245,158,11,' + (0.075 * pulse).toFixed(3) + ')');
+        warm.addColorStop(1, 'rgba(245,158,11,0)');
+        ctx.fillStyle = warm;
+        ctx.fillRect(0, skyTop, HW, skyH);
+
+        var cool = ctx.createRadialGradient(coolX, waterY, 0, coolX, waterY, glowR * 0.92);
+        cool.addColorStop(0, 'rgba(56,189,248,' + (0.30 * pulse).toFixed(3) + ')');
+        cool.addColorStop(0.30, 'rgba(45,212,191,' + (0.17 * pulse).toFixed(3) + ')');
+        cool.addColorStop(0.64, 'rgba(20,184,166,' + (0.06 * pulse).toFixed(3) + ')');
+        cool.addColorStop(1, 'rgba(20,184,166,0)');
+        ctx.fillStyle = cool;
+        ctx.fillRect(0, skyTop, HW, skyH);
+
+        var bandH = Math.min(waterY, Math.max(64, HH * 0.13));
+        var band = ctx.createLinearGradient(0, waterY - bandH, 0, waterY);
+        band.addColorStop(0, 'rgba(255,206,120,0)');
+        band.addColorStop(0.60, 'rgba(255,196,96,' + (0.10 * pulse).toFixed(3) + ')');
+        band.addColorStop(1, 'rgba(255,224,164,' + (0.26 * pulse).toFixed(3) + ')');
+        ctx.fillStyle = band;
+        ctx.fillRect(0, waterY - bandH, HW, bandH + 2);
+      }
+      ctx.restore();
+
       for (var i = 0; i < heroLayers.length; i++) {
         var L = heroLayers[i];
         var dx = ptrSX * L.mouse + Math.sin(t * 0.11 + L.id * 1.9) * L.drift;
@@ -1876,19 +1913,36 @@ html.modal-open, html.modal-open body{overflow:hidden}
       }
 
       var river = ctx.createLinearGradient(0, waterY, 0, HH);
-      river.addColorStop(0, 'rgba(8,17,34,0.70)');
-      river.addColorStop(0.28, 'rgba(5,11,24,0.88)');
-      river.addColorStop(1, 'rgba(3,7,16,0.97)');
+      river.addColorStop(0, 'rgba(10,24,48,0.72)');
+      river.addColorStop(0.30, 'rgba(7,15,32,0.86)');
+      river.addColorStop(1, 'rgba(4,9,20,0.96)');
       ctx.fillStyle = river;
       ctx.fillRect(0, waterY, HW, HH - waterY);
 
+      /* reflected horizon glow on the water surface */
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      var wetWarm = ctx.createRadialGradient(warmX, waterY, 0, warmX, waterY, glowR * 0.72);
+      wetWarm.addColorStop(0, 'rgba(255,186,80,' + (0.28 * pulse).toFixed(3) + ')');
+      wetWarm.addColorStop(0.36, 'rgba(245,158,11,' + (0.12 * pulse).toFixed(3) + ')');
+      wetWarm.addColorStop(1, 'rgba(245,158,11,0)');
+      ctx.fillStyle = wetWarm;
+      ctx.fillRect(0, waterY, HW, HH - waterY);
+      var wetCool = ctx.createRadialGradient(coolX, waterY, 0, coolX, waterY, glowR * 0.66);
+      wetCool.addColorStop(0, 'rgba(56,189,248,' + (0.24 * pulse).toFixed(3) + ')');
+      wetCool.addColorStop(0.38, 'rgba(45,212,191,' + (0.10 * pulse).toFixed(3) + ')');
+      wetCool.addColorStop(1, 'rgba(20,184,166,0)');
+      ctx.fillStyle = wetCool;
+      ctx.fillRect(0, waterY, HW, HH - waterY);
+      ctx.restore();
+
       var hline = ctx.createLinearGradient(0, 0, HW, 0);
-      hline.addColorStop(0, 'rgba(56,189,248,0.10)');
-      hline.addColorStop(0.34, 'rgba(125,211,252,0.22)');
-      hline.addColorStop(0.66, 'rgba(251,191,36,0.30)');
-      hline.addColorStop(1, 'rgba(245,158,11,0.12)');
+      hline.addColorStop(0, 'rgba(56,189,248,0.22)');
+      hline.addColorStop(0.34, 'rgba(125,211,252,0.42)');
+      hline.addColorStop(0.66, 'rgba(251,191,36,0.52)');
+      hline.addColorStop(1, 'rgba(245,158,11,0.26)');
       ctx.fillStyle = hline;
-      ctx.fillRect(0, waterY - 1, HW, 1.5);
+      ctx.fillRect(0, waterY - 1, HW, 2);
 
       ctx.globalCompositeOperation = 'lighter';
 
@@ -1900,7 +1954,7 @@ html.modal-open, html.modal-open body{overflow:hidden}
                            + Math.sin(wx0 * 0.011 - t * 0.38 + k) * 1.5;
           if (wx0 === 0) ctx.moveTo(wx0, wy0); else ctx.lineTo(wx0, wy0);
         }
-        ctx.strokeStyle = 'rgba(125,211,252,' + (0.055 + k * 0.018).toFixed(3) + ')';
+        ctx.strokeStyle = 'rgba(125,211,252,' + (0.10 + k * 0.03).toFixed(3) + ')';
         ctx.lineWidth = 1;
         ctx.stroke();
       }
@@ -1911,7 +1965,7 @@ html.modal-open, html.modal-open body{overflow:hidden}
         var rx = rp.x + Math.sin(t * 0.55 + rp.ph * 1.7) * 7 - rp.w / 2;
         var rw = rp.w * (0.85 + 0.22 * Math.sin(t * 0.8 + rp.ph * 1.3));
         if (rx > HW + 20 || rx + rw < -20) continue;
-        ctx.globalAlpha = (0.24 + 0.46 * shim) * rp.amp;
+        ctx.globalAlpha = (0.34 + 0.50 * shim) * rp.amp;
         ctx.drawImage(STREAK[rp.key], rx, rp.y - rp.h / 2, rw, rp.h);
       }
 
@@ -1927,11 +1981,11 @@ html.modal-open, html.modal-open body{overflow:hidden}
           tv = tv * 0.7 + 0.3 * (0.5 + 0.5 * Math.sin(t * tw2.sp * 2.3 + tw2.ph * 1.7));
           var a = 0.28 + 0.72 * tv;
           var wsp = SPR[tw2.key];
-          var gs = tw2.size * (mobile ? 5.2 : 6.4) * (0.8 + 0.4 * tv);
-          ctx.globalAlpha = (tw2.kind === 'beacon' ? 0.75 : 0.62) * a;
+          var gs = tw2.size * (mobile ? 5.6 : 6.9) * (0.8 + 0.4 * tv);
+          ctx.globalAlpha = (tw2.kind === 'beacon' ? 0.88 : 0.74) * a;
           ctx.drawImage(wsp.s, sx - gs / 2, sy - gs / 2, gs, gs);
           ctx.globalAlpha = 1;
-          ctx.fillStyle = 'rgba(' + wsp.rgb + ',' + ((tw2.kind === 'beacon' ? 0.95 : 0.72) * (0.45 + 0.55 * a)).toFixed(3) + ')';
+          ctx.fillStyle = 'rgba(' + wsp.rgb + ',' + ((tw2.kind === 'beacon' ? 1 : 0.86) * (0.5 + 0.5 * a)).toFixed(3) + ')';
           ctx.fillRect(sx - tw2.size / 2, sy - tw2.size * 0.6, tw2.size, tw2.size * 1.25);
         }
       }
