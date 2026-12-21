@@ -241,6 +241,8 @@ button,a{-webkit-tap-highlight-color:transparent}
 .hero-shade{
   position:absolute; inset:0; z-index:1; pointer-events:none;
   background:linear-gradient(90deg, rgba(6,14,34,.90) 0%, rgba(8,18,42,.62) 42%, rgba(8,18,42,.24) 68%, rgba(8,18,42,.06) 100%);
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 70%,rgba(0,0,0,0) 88%);
+  mask-image:linear-gradient(180deg,#000 0%,#000 70%,rgba(0,0,0,0) 88%);
 }
 @media (max-width:759px){
   .hero-shade{background:linear-gradient(180deg, rgba(6,14,34,.78) 0%, rgba(6,14,34,.50) 36%, rgba(6,14,34,.18) 64%, rgba(5,12,30,.42) 100%)}
@@ -1916,7 +1918,7 @@ html.modal-open, html.modal-open body{overflow:hidden}
       river.addColorStop(0, 'rgba(10,24,48,0.72)');
       river.addColorStop(0.30, 'rgba(7,15,32,0.86)');
       river.addColorStop(0.72, 'rgba(8,20,40,0.80)');
-      river.addColorStop(1, 'rgba(21,54,90,0.42)');
+      river.addColorStop(1, 'rgba(24,64,106,0.40)');
       ctx.fillStyle = river;
       ctx.fillRect(0, waterY, HW, HH - waterY);
 
@@ -1924,8 +1926,8 @@ html.modal-open, html.modal-open body{overflow:hidden}
       ctx.save();
       ctx.globalCompositeOperation = 'lighter';
       var wetWarm = ctx.createRadialGradient(warmX, waterY, 0, warmX, waterY, glowR * 0.72);
-      wetWarm.addColorStop(0, 'rgba(255,186,80,' + (0.34 * pulse).toFixed(3) + ')');
-      wetWarm.addColorStop(0.36, 'rgba(245,158,11,' + (0.16 * pulse).toFixed(3) + ')');
+      wetWarm.addColorStop(0, 'rgba(255,186,80,' + (0.26 * pulse).toFixed(3) + ')');
+      wetWarm.addColorStop(0.36, 'rgba(245,158,11,' + (0.11 * pulse).toFixed(3) + ')');
       wetWarm.addColorStop(1, 'rgba(245,158,11,0)');
       ctx.fillStyle = wetWarm;
       ctx.fillRect(0, waterY, HW, HH - waterY);
