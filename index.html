@@ -786,10 +786,11 @@ button,a{-webkit-tap-highlight-color:transparent}
 .inq-copy-status{margin:0; font-size:.86rem; font-weight:600; line-height:1.55; color:var(--cyan-text); word-break:keep-all}
 .inq-copy-status.is-ok{color:#FDE68A}
 .inq-copy-status.is-error{color:var(--cyan-text)}
-.inq-fallback{
-  width:100%; min-height:64px; padding:10px 12px; border-radius:12px;
-  border:1px solid var(--line-2); background:rgba(11,17,32,.72); color:var(--text);
-  font-family:var(--font-body); font-size:.9rem; font-weight:600; line-height:1.5; resize:none;
+.inq-copy-text{
+  margin:0; padding:10px 12px; border-radius:12px;
+  border:1px dashed var(--line-2); background:rgba(11,17,32,.62); color:var(--text);
+  font-size:.9rem; font-weight:600; line-height:1.55; word-break:keep-all;
+  -webkit-user-select:text; user-select:text;
 }
 .copy-link{
   align-self:flex-start; display:inline-flex; align-items:center; gap:8px;
@@ -1284,7 +1285,7 @@ html.modal-open, html.modal-open body{overflow:hidden}
           </a>
         </div>
         <p class="inq-copy-status" id="inq-copy-status" role="status" aria-live="polite" hidden></p>
-        <textarea class="inq-fallback" id="inq-fallback" rows="2" readonly aria-label="복사할 상담 문구" hidden></textarea>
+        <p class="inq-copy-text" id="inq-copy-text" lang="ko" hidden></p>
       </div>
 
       <!-- checklist -->
@@ -2270,7 +2271,7 @@ html.modal-open, html.modal-open body{overflow:hidden}
 
   var inqCopy = document.getElementById('inq-copy');
   var inqStatus = document.getElementById('inq-copy-status');
-  var inqFallback = document.getElementById('inq-fallback');
+  var inqText = document.getElementById('inq-copy-text');
   function inquiryMessage(){
     return '안녕하세요, 미사역 백호 부동산에 ' + inqType + ' / ' + inqRegion + ' 조건으로 상담 요청합니다.';
   }
@@ -2281,21 +2282,20 @@ html.modal-open, html.modal-open body{overflow:hidden}
     inqStatus.classList.toggle('is-ok', kind === 'ok');
     inqStatus.classList.toggle('is-error', kind === 'error');
   }
+  function showInqText(msg){
+    if (!inqText) return;
+    inqText.textContent = msg;
+    inqText.hidden = false;
+  }
   if (inqCopy) {
     inqCopy.addEventListener('click', function(){
       var msg = inquiryMessage();
+      showInqText(msg);
       copyText(msg, function(){
-        if (inqFallback) inqFallback.hidden = true;
-        setInqStatus('복사 완료 — 위 문구를 카카오톡 채널 상담이나 전화로 붙여넣어 보내 주세요.', 'ok');
+        setInqStatus('복사 완료 — 아래 문구를 카카오톡 채널 상담이나 전화로 붙여넣어 보내 주세요.', 'ok');
         showToast('상담 문구가 복사되었습니다', false);
       }, function(){
         setInqStatus('자동 복사가 되지 않았습니다. 아래 문구를 길게 눌러 복사해 주세요.', 'error');
-        if (inqFallback) {
-          inqFallback.value = msg;
-          inqFallback.hidden = false;
-          inqFallback.focus();
-          inqFallback.select();
-        }
         showToast('복사가 안 되면 아래 문구를 길게 눌러 주세요', true);
       });
     });
