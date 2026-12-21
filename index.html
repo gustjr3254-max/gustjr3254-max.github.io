@@ -1335,8 +1335,8 @@ html.modal-open, html.modal-open body{overflow:hidden}
     function buildAmbient(){
       var mobile = AW < 768;
       var area = AW * AH;
-      var count = Math.round(area / 12000);
-      count = Math.max(mobile ? 26 : 58, Math.min(mobile ? 42 : 96, count));
+      var count = Math.round(area / (mobile ? 8500 : 12000));
+      count = Math.max(mobile ? 32 : 58, Math.min(mobile ? 48 : 96, count));
       parts = [];
       var i, key, depth;
       for (i = 0; i < count; i++) {
@@ -1355,7 +1355,7 @@ html.modal-open, html.modal-open body{overflow:hidden}
         });
       }
       bokehs = [];
-      var bcount = mobile ? 5 : 9;
+      var bcount = mobile ? 6 : 9;
       for (i = 0; i < bcount; i++) {
         bokehs.push({
           x: rnd(0, AW),
@@ -1816,7 +1816,7 @@ html.modal-open, html.modal-open body{overflow:hidden}
       canvas.height = Math.round(HH * HDPR);
       ctx.setTransform(HDPR, 0, 0, HDPR, 0, 0);
       heroMobile = HW < 768;
-      heroWaterY = Math.round(HH * 0.84);
+      heroWaterY = Math.round(HH * (heroMobile ? 0.80 : 0.84));
       var pad = 70;
       var lw = HW + pad * 2;
       var lh = HH + 40;
@@ -1911,7 +1911,7 @@ html.modal-open, html.modal-open body{overflow:hidden}
         var rx = rp.x + Math.sin(t * 0.55 + rp.ph * 1.7) * 7 - rp.w / 2;
         var rw = rp.w * (0.85 + 0.22 * Math.sin(t * 0.8 + rp.ph * 1.3));
         if (rx > HW + 20 || rx + rw < -20) continue;
-        ctx.globalAlpha = (0.18 + 0.42 * shim) * rp.amp;
+        ctx.globalAlpha = (0.24 + 0.46 * shim) * rp.amp;
         ctx.drawImage(STREAK[rp.key], rx, rp.y - rp.h / 2, rw, rp.h);
       }
 
