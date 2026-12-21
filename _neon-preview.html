@@ -1,0 +1,7 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>neon preview</title>
+<style>html,body{margin:0;height:100%;background:#161b26}body{display:flex;justify-content:center;align-items:flex-start;padding:20px 0;box-sizing:border-box}iframe{border:0;border-radius:22px;box-shadow:0 20px 60px rgba(0,0,0,.5);background:#0B1120}</style></head>
+<body><iframe id="f" src="./index.html"></iframe>
+<script>var p=new URLSearchParams(location.search);var y=+(p.get('y')||0),w=+(p.get('w')||390),h=p.get('h'),hide=p.get('hide'),css=p.get('css'),v=p.get('v')||'';
+var f=document.getElementById('f');f.style.width=w+'px';f.style.height=(h?h+'px':'calc(100vh - 40px)');f.src='./index.html?v='+v;
+f.addEventListener('load',function(){try{if(hide){var s=f.contentDocument.createElement('style');s.textContent=hide+'{display:none!important}';f.contentDocument.head.appendChild(s)}if(css){var s2=f.contentDocument.createElement('style');s2.textContent=css;f.contentDocument.head.appendChild(s2)}if(y){f.contentWindow.scrollTo(0,y)}}catch(e){}});</script></body></html>
