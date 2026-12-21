@@ -272,10 +272,9 @@ button,a{-webkit-tap-highlight-color:transparent}
   animation:neonHalo 6.8s ease-in-out infinite;
   will-change:opacity, transform;
 }
-.hero-neon-img{
-  position:absolute; left:50%; top:50%; display:block;
-  width:200%; height:200%; max-width:none; transform:translate(-50%,-50%);
-  object-fit:contain;
+.hero-neon-glow{
+  position:absolute; left:50%; top:50%; display:flex; align-items:center; justify-content:center;
+  width:200%; height:200%; transform:translate(-50%,-50%);
   mix-blend-mode:screen;
   -webkit-mask-image:radial-gradient(circle at 50% 50%, #000 0%, #000 34%, rgba(0,0,0,.72) 46%, rgba(0,0,0,.28) 56%, rgba(0,0,0,0) 65%);
   mask-image:radial-gradient(circle at 50% 50%, #000 0%, #000 34%, rgba(0,0,0,.72) 46%, rgba(0,0,0,.28) 56%, rgba(0,0,0,0) 65%);
@@ -288,6 +287,9 @@ button,a{-webkit-tap-highlight-color:transparent}
     drop-shadow(0 0 68px rgba(251,191,36,.30));
   animation:neonBreathe 6.4s ease-in-out infinite;
   will-change:opacity;
+}
+.hero-neon-img{
+  position:relative; display:block; width:50%; height:50%; object-fit:contain;
 }
 @keyframes neonHalo{
   0%,100%{opacity:.82; transform:scale(.98)}
@@ -884,7 +886,7 @@ html.modal-open, html.modal-open body{overflow:hidden}
     <div class="hero-shade" aria-hidden="true"></div>
     <div class="hero-neon" aria-hidden="true">
       <span class="hero-neon-halo"></span>
-      <img class="hero-neon-img" src="images/baekho-logo.png" width="512" height="512" loading="eager" decoding="async" alt="">
+      <span class="hero-neon-glow"><img class="hero-neon-img" src="images/baekho-logo.png" width="512" height="512" loading="eager" decoding="async" alt=""></span>
     </div>
     <div class="wrap">
       <div class="hero-grid">
