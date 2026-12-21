@@ -110,9 +110,10 @@
   3) A broker's glass conference room above the Han River: dark oak, brass inlay, glass reflections.
   Chosen: (1) — a dark-navy night sky. Ground: deep sapphire → deep teal → deep navy night
   (#162D59 → #143C50 → #103548 → #0E1F3A). Behind the whole page sits a fixed neon 白虎 emblem
-  (.hero-neon): the brushed gold/cream logo is screen-blended over the night sky with a soft champagne-gold
-  halo, a slow rotating light ring and gentle breathing, kept dim (opacity ~0.3) so it never glares and text
-  stays readable. On top of it runs the fixed whole-page particle canvas (#ambient-canvas: flowing gold/amber/
+  (.hero-neon): the brushed gold/cream logo is screen-blended over the night sky at full neon brightness
+  (opacity ~0.8, crisp gold drop-shadows, bright golden halo and a slow rotating light ring with gentle
+  breathing) so the 白虎 sign glows like neon; text stays readable on the glass boards and hero shade.
+  On top of it runs the fixed whole-page particle canvas (#ambient-canvas: flowing gold/amber/
   teal light particles, soft bokeh, occasional shooting streaks, scroll parallax). Boards sit as translucent
   deep-navy glass panels (rgba(11,20,38,.78) + blur 10px) so the neon glow hints through behind cards; slate hairlines;
   amber #F59E0B marks prices and primary actions, cyan #38BDF8 marks data and region tags; Barlow Condensed
@@ -242,8 +243,8 @@ button,a{-webkit-tap-highlight-color:transparent}
   min-height:clamp(610px, 92svh, 930px);
   padding:clamp(34px,6vw,76px) 0 clamp(34px,5vw,64px);
   background:
-    radial-gradient(70% 55% at 80% 14%, rgba(56,189,248,.11), transparent 66%),
-    radial-gradient(56% 50% at 10% 92%, rgba(245,158,11,.11), transparent 68%);
+    radial-gradient(70% 55% at 80% 14%, rgba(56,189,248,.21), transparent 66%),
+    radial-gradient(56% 50% at 10% 92%, rgba(245,158,11,.20), transparent 68%);
   border-bottom:1px solid var(--line);
 }
 .hero-shade{
@@ -255,7 +256,7 @@ button,a{-webkit-tap-highlight-color:transparent}
 @media (max-width:759px){
   .hero-shade{background:linear-gradient(180deg, rgba(6,14,34,.58) 0%, rgba(6,14,34,.36) 40%, rgba(6,14,34,.10) 72%, rgba(5,12,30,.30) 100%)}
 }
-/* neon 白虎 — fixed full-page backdrop, dim champagne gold so it never glares */
+/* neon 白虎 — fixed full-page backdrop, bright golden neon glow */
 .hero-neon{
   position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden;
   -webkit-user-select:none; user-select:none;
@@ -270,13 +271,13 @@ button,a{-webkit-tap-highlight-color:transparent}
 .hero-neon-ring{
   position:absolute; inset:-4%; border-radius:50%; pointer-events:none;
   background:conic-gradient(from 0deg,
-    rgba(236,196,130,0) 0deg,
-    rgba(236,196,130,.22) 46deg,
-    rgba(212,160,92,.08) 96deg,
-    rgba(236,196,130,0) 150deg,
-    rgba(212,160,92,.18) 230deg,
-    rgba(236,196,130,0) 312deg,
-    rgba(236,196,130,0) 360deg);
+    rgba(251,191,36,0) 0deg,
+    rgba(251,191,36,.46) 46deg,
+    rgba(245,158,11,.18) 96deg,
+    rgba(251,191,36,0) 150deg,
+    rgba(245,158,11,.38) 230deg,
+    rgba(251,191,36,0) 312deg,
+    rgba(251,191,36,0) 360deg);
   -webkit-mask-image:radial-gradient(circle at 50% 50%, rgba(0,0,0,0) 55%, #000 61%, #000 66%, rgba(0,0,0,0) 72%);
   mask-image:radial-gradient(circle at 50% 50%, rgba(0,0,0,0) 55%, #000 61%, #000 66%, rgba(0,0,0,0) 72%);
   animation:neonRingSpin 56s linear infinite, neonRingPulse 9.6s ease-in-out infinite;
@@ -285,9 +286,10 @@ button,a{-webkit-tap-highlight-color:transparent}
 .hero-neon-halo{
   position:absolute; inset:-30% -22%;
   background:
-    radial-gradient(circle at 50% 50%, rgba(236,190,118,.28) 0%, rgba(214,154,80,.15) 32%, rgba(186,128,60,.06) 54%, rgba(186,128,60,0) 74%);
-  filter:blur(6px);
-  animation:neonHalo 9.5s ease-in-out infinite;
+    radial-gradient(circle at 50% 50%, rgba(251,191,36,.46) 0%, rgba(251,191,36,.24) 26%, rgba(245,158,11,.10) 48%, rgba(245,158,11,0) 72%),
+    radial-gradient(circle at 48% 45%, rgba(186,230,253,.16) 0%, rgba(125,211,252,.06) 26%, rgba(56,189,248,0) 58%);
+  filter:blur(4px);
+  animation:neonHalo 6.8s ease-in-out infinite;
   will-change:opacity, transform;
 }
 .hero-neon-glow{
@@ -297,44 +299,45 @@ button,a{-webkit-tap-highlight-color:transparent}
   -webkit-mask-image:radial-gradient(circle at 50% 50%, #000 0%, #000 34%, rgba(0,0,0,.72) 46%, rgba(0,0,0,.28) 56%, rgba(0,0,0,0) 65%);
   mask-image:radial-gradient(circle at 50% 50%, #000 0%, #000 34%, rgba(0,0,0,.72) 46%, rgba(0,0,0,.28) 56%, rgba(0,0,0,0) 65%);
   filter:
-    brightness(.94) saturate(1.04)
-    drop-shadow(0 0 3px rgba(240,212,158,.32))
-    drop-shadow(0 0 12px rgba(220,172,102,.32))
-    drop-shadow(0 0 30px rgba(194,138,72,.24))
-    drop-shadow(0 0 68px rgba(168,116,58,.16));
-  opacity:.9;
-  animation:neonBreathe 8.6s ease-in-out infinite;
+    brightness(1.16) contrast(1.08) saturate(1.22)
+    drop-shadow(0 0 2px rgba(255,246,214,.95))
+    drop-shadow(0 0 7px rgba(251,191,36,.88))
+    drop-shadow(0 0 16px rgba(251,191,36,.66))
+    drop-shadow(0 0 34px rgba(245,158,11,.50))
+    drop-shadow(0 0 68px rgba(251,191,36,.30));
+  opacity:1;
+  animation:neonBreathe 6.4s ease-in-out infinite;
   will-change:opacity;
 }
 .hero-neon-img{
   position:relative; display:block; width:50%; height:50%; object-fit:contain;
-  opacity:.32; filter:sepia(.85) saturate(2.6) hue-rotate(-20deg) brightness(1.02);
+  opacity:.8; filter:brightness(1.04) saturate(1.12);
 }
 @keyframes neonHalo{
-  0%,100%{opacity:.72; transform:scale(.985)}
-  46%{opacity:1; transform:scale(1.025)}
-  50%{opacity:.86}
-  54%{opacity:.96}
-  70%{opacity:.84}
-  74%{opacity:.95}
+  0%,100%{opacity:.82; transform:scale(.98)}
+  42%{opacity:1; transform:scale(1.03)}
+  46%{opacity:.9}
+  50%{opacity:1}
+  66%{opacity:.86}
+  70%{opacity:1}
 }
 @keyframes neonBreathe{
-  0%,100%{opacity:.86}
-  28%{opacity:.96}
+  0%,100%{opacity:.9}
+  24%{opacity:.98}
   40%{opacity:1}
-  43%{opacity:.86}
-  45%{opacity:.96}
+  43%{opacity:.84}
+  45%{opacity:.97}
   47%{opacity:.9}
-  68%{opacity:.98}
-  86%{opacity:.9}
+  62%{opacity:1}
+  86%{opacity:.93}
 }
 @keyframes neonRingSpin{
   from{transform:rotate(0deg)}
   to{transform:rotate(360deg)}
 }
 @keyframes neonRingPulse{
-  0%,100%{opacity:.5}
-  50%{opacity:.82}
+  0%,100%{opacity:.72}
+  50%{opacity:1}
 }
 @media (max-width:899px){
   .hero-neon-core{width:clamp(260px, 76vw, 380px)}
@@ -1342,9 +1345,9 @@ html.modal-open, html.modal-open body{overflow:hidden}
     s.width = 64; s.height = 64;
     var c = s.getContext('2d');
     var g = c.createRadialGradient(32, 32, 0, 32, 32, 32);
-    g.addColorStop(0, 'rgba(' + rgb + ',0.78)');
-    g.addColorStop(0.22, 'rgba(' + rgb + ',0.42)');
-    g.addColorStop(0.52, 'rgba(' + rgb + ',0.12)');
+    g.addColorStop(0, 'rgba(' + rgb + ',0.95)');
+    g.addColorStop(0.22, 'rgba(' + rgb + ',0.55)');
+    g.addColorStop(0.52, 'rgba(' + rgb + ',0.16)');
     g.addColorStop(1, 'rgba(' + rgb + ',0)');
     c.fillStyle = g;
     c.fillRect(0, 0, 64, 64);
@@ -1358,14 +1361,14 @@ html.modal-open, html.modal-open body{overflow:hidden}
     gold:  { s: glowSprite('251,191,36'), rgb: '251,191,36' },
     teal:  { s: glowSprite('45,212,191'), rgb: '45,212,191' },
     cyan:  { s: glowSprite('56,189,248'), rgb: '56,189,248' },
-    ivory: { s: glowSprite('244,224,180'), rgb: '244,224,180' }
+    ivory: { s: glowSprite('254,243,199'), rgb: '254,243,199' }
   };
   function pickAmbientColor(r){
     var v = r();
     if (v < 0.30) return 'gold';
-    if (v < 0.54) return 'amber';
-    if (v < 0.72) return 'teal';
-    if (v < 0.90) return 'cyan';
+    if (v < 0.48) return 'amber';
+    if (v < 0.68) return 'teal';
+    if (v < 0.92) return 'cyan';
     return 'ivory';
   }
   window.addEventListener('pointermove', function(e){
@@ -1429,8 +1432,8 @@ html.modal-open, html.modal-open body{overflow:hidden}
           vy: rnd(-2.5, 2.5),
           ph: rnd(0, Math.PI * 2),
           tw: rnd(0.18, 0.45),
-          key: Math.random() < 0.64 ? 'gold' : (Math.random() < 0.5 ? 'teal' : 'cyan'),
-          a: rnd(0.045, 0.09)
+          key: Math.random() < 0.56 ? 'gold' : (Math.random() < 0.5 ? 'teal' : 'cyan'),
+          a: rnd(0.06, 0.125)
         });
       }
       shots = [];
@@ -1469,9 +1472,9 @@ html.modal-open, html.modal-open body{overflow:hidden}
         var tw = 0.58 + 0.42 * Math.sin(t * p.tw + p.ph);
         var gs = p.r * (8.5 + 2.5 * p.depth);
         var sp = SPR[p.key];
-        actx.globalAlpha = (0.28 + 0.24 * tw) * (0.68 + 0.34 * p.depth);
+        actx.globalAlpha = (0.42 + 0.38 * tw) * (0.68 + 0.34 * p.depth);
         actx.drawImage(sp.s, x - gs / 2, y - gs / 2, gs, gs);
-        actx.globalAlpha = 0.42 + 0.24 * tw;
+        actx.globalAlpha = 0.62 + 0.36 * tw;
         actx.fillStyle = 'rgba(' + sp.rgb + ',1)';
         actx.beginPath();
         actx.arc(x, y, p.r, 0, Math.PI * 2);
@@ -1492,7 +1495,7 @@ html.modal-open, html.modal-open body{overflow:hidden}
             len: rnd(130, 230),
             key: Math.random() < 0.55 ? 'ivory' : 'gold'
           });
-          aShotIn = rnd(7, 13);
+          aShotIn = rnd(5.5, 11);
         }
       }
       for (i = shots.length - 1; i >= 0; i--) {
@@ -1510,16 +1513,16 @@ html.modal-open, html.modal-open body{overflow:hidden}
         var srgb = SPR[s.key].rgb;
         var grad = actx.createLinearGradient(tx, ty, hx, hy);
         grad.addColorStop(0, 'rgba(' + srgb + ',0)');
-        grad.addColorStop(0.75, 'rgba(' + srgb + ',' + (0.36 * fade).toFixed(3) + ')');
-        grad.addColorStop(1, 'rgba(244,224,186,' + (0.62 * fade).toFixed(3) + ')');
+        grad.addColorStop(0.75, 'rgba(' + srgb + ',' + (0.62 * fade).toFixed(3) + ')');
+        grad.addColorStop(1, 'rgba(255,250,235,' + (0.95 * fade).toFixed(3) + ')');
         actx.strokeStyle = grad;
-        actx.lineWidth = 1.6;
+        actx.lineWidth = 2.0;
         actx.lineCap = 'round';
         actx.beginPath();
         actx.moveTo(tx, ty);
         actx.lineTo(hx, hy);
         actx.stroke();
-        actx.globalAlpha = 0.58 * fade;
+        actx.globalAlpha = 0.92 * fade;
         actx.drawImage(SPR[s.key].s, hx - 11, hy - 11, 22, 22);
       }
       actx.globalAlpha = 1;
