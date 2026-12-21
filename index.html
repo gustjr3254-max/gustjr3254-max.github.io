@@ -7,6 +7,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="description" content="미사역백호공인중개사사무소(대표 공인중개사 신현석) — 하남시·남양주시 공장·창고·상가 전문 중개. 계약전력·진입도로·2종근생 등 계약 전 체크포인트와 권역별 입지 비교, 대표 매물 안내.">
 <link rel="canonical" href="https://gustjr3254-max.github.io/">
+<link rel="icon" type="image/png" href="images/baekho-logo.png">
 <meta property="og:title" content="미사역 백호 부동산 — 하남·남양주 공장·창고·상가 전문 중개">
 <meta property="og:description" content="하남시·남양주시 공장·창고·상가 확보매물과 권역별 입지 비교. 미사역백호공인중개사사무소 대표 공인중개사 신현석. 계약전력·진입도로·2종근생 등 실무 체크리스트 안내.">
 <meta property="og:type" content="website">
@@ -192,6 +193,13 @@ button,a{-webkit-tap-highlight-color:transparent}
 .brand{display:inline-flex; align-items:center; gap:9px; min-height:44px; color:var(--text); text-decoration:none; min-width:0; flex:none}
 .brand b{font-family:var(--font-display); font-weight:400; font-size:1.08rem; letter-spacing:.01em; white-space:nowrap}
 .brand b .hl{color:var(--amber-hi)}
+.brand-logo{
+  flex:none; width:32px; height:32px; border-radius:50%; overflow:hidden;
+  display:inline-flex; align-items:center; justify-content:center;
+  background:radial-gradient(circle at 35% 28%, #1D3560 0%, #10213F 58%, #0A1730 100%);
+  box-shadow:0 0 0 1.5px rgba(251,191,36,.72), 0 0 10px rgba(251,191,36,.34), inset 0 0 6px rgba(2,6,18,.65);
+}
+.brand-logo img{display:block; width:100%; height:100%; object-fit:contain; transform:scale(1.08); filter:drop-shadow(0 0 2px rgba(251,191,36,.55))}
 .mainnav{display:flex; align-items:center; gap:2px; order:3; flex:1 0 100%; overflow-x:auto; scrollbar-width:none; min-width:0}
 .mainnav::-webkit-scrollbar{display:none}
 .mainnav a{
@@ -246,6 +254,61 @@ button,a{-webkit-tap-highlight-color:transparent}
 }
 @media (max-width:759px){
   .hero-shade{background:linear-gradient(180deg, rgba(6,14,34,.78) 0%, rgba(6,14,34,.50) 36%, rgba(6,14,34,.18) 64%, rgba(5,12,30,.42) 100%)}
+}
+/* neon 白虎 light sign over the night sky */
+.hero-neon{
+  position:absolute; z-index:1; pointer-events:none; -webkit-user-select:none; user-select:none;
+  top:clamp(4px, 1.4vh, 16px); left:55.5%;
+  width:clamp(180px, 14.5vw, 252px); aspect-ratio:1/1;
+  transform:translateX(-50%);
+  display:grid; place-items:center; isolation:isolate;
+}
+.hero-neon-halo{
+  position:absolute; inset:-38% -30%;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(251,191,36,.44) 0%, rgba(251,191,36,.20) 26%, rgba(245,158,11,.08) 48%, rgba(245,158,11,0) 70%),
+    radial-gradient(circle at 47% 45%, rgba(186,230,253,.20) 0%, rgba(125,211,252,.07) 24%, rgba(56,189,248,0) 56%);
+  filter:blur(4px);
+  animation:neonHalo 6.8s ease-in-out infinite;
+  will-change:opacity, transform;
+}
+.hero-neon-img{
+  position:relative; display:block; width:100%; height:100%; object-fit:contain;
+  mix-blend-mode:screen;
+  -webkit-mask-image:radial-gradient(circle at 50% 50%, #000 0%, #000 64%, rgba(0,0,0,.82) 72%, rgba(0,0,0,.30) 84%, rgba(0,0,0,0) 95%);
+  mask-image:radial-gradient(circle at 50% 50%, #000 0%, #000 64%, rgba(0,0,0,.82) 72%, rgba(0,0,0,.30) 84%, rgba(0,0,0,0) 95%);
+  filter:
+    brightness(1.16) contrast(1.08) saturate(1.22)
+    drop-shadow(0 0 2px rgba(255,246,214,.95))
+    drop-shadow(0 0 7px rgba(251,191,36,.88))
+    drop-shadow(0 0 16px rgba(251,191,36,.66))
+    drop-shadow(0 0 34px rgba(245,158,11,.50))
+    drop-shadow(0 0 68px rgba(251,191,36,.30));
+  animation:neonBreathe 6.4s ease-in-out infinite;
+  will-change:opacity;
+}
+@keyframes neonHalo{
+  0%,100%{opacity:.82; transform:scale(.98)}
+  42%{opacity:1; transform:scale(1.03)}
+  46%{opacity:.9}
+  50%{opacity:1}
+  66%{opacity:.86}
+  70%{opacity:1}
+}
+@keyframes neonBreathe{
+  0%,100%{opacity:.9}
+  24%{opacity:.98}
+  40%{opacity:1}
+  43%{opacity:.84}
+  45%{opacity:.97}
+  47%{opacity:.9}
+  62%{opacity:1}
+  86%{opacity:.93}
+}
+@media (max-width:899px){
+  .hero{padding-top:clamp(196px, 50vw, 240px)}
+  .hero-neon{top:10px; left:50%; width:clamp(170px, 44vw, 210px)}
+  .hero-neon-halo{inset:-34% -20%}
 }
 .hero .wrap{position:relative; z-index:2; min-width:0}
 .hero-grid{display:grid; grid-template-columns:minmax(0,1fr); gap:26px; align-items:center; min-width:0}
@@ -791,11 +854,7 @@ html.modal-open, html.modal-open body{overflow:hidden}
   <header class="topbar">
     <div class="wrap topbar-in">
       <a class="brand" href="#top" aria-label="미사역 백호 부동산 맨 위로">
-        <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-          <rect x="3" y="3" width="26" height="26" rx="6" stroke="#38BDF8" stroke-width="1.8" opacity=".55"/>
-          <path d="M7 25V13l9-6 9 6v12" stroke="#FBBF24" stroke-width="2" stroke-linejoin="round"/>
-          <path d="M12 25v-7h8v7M12 21.5h8" stroke="#38BDF8" stroke-width="1.8" stroke-linejoin="round"/>
-        </svg>
+        <span class="brand-logo" aria-hidden="true"><img src="images/baekho-logo.png" width="32" height="32" loading="eager" decoding="async" alt=""></span>
         <b>미사역 <span class="hl">백호</span> 부동산</b>
       </a>
       <nav class="mainnav" aria-label="주요 메뉴">
@@ -821,6 +880,10 @@ html.modal-open, html.modal-open body{overflow:hidden}
   <section class="hero" id="hero" aria-labelledby="hero-title">
     <canvas id="hero-canvas" aria-hidden="true"></canvas>
     <div class="hero-shade" aria-hidden="true"></div>
+    <div class="hero-neon" aria-hidden="true">
+      <span class="hero-neon-halo"></span>
+      <img class="hero-neon-img" src="images/baekho-logo.png" width="512" height="512" loading="eager" decoding="async" alt="">
+    </div>
     <div class="wrap">
       <div class="hero-grid">
       <div class="hero-copy">
