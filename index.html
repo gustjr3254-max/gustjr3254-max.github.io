@@ -53,7 +53,8 @@
       ],
       "sameAs": [
         "https://pf.kakao.com/_axlmmX/chat",
-        "https://talk.naver.com/ct/wh0jqs4"
+        "https://talk.naver.com/ct/wh0jqs4",
+        "https://blog.naver.com/shin_sojang"
       ],
       "identifier": [
         { "@type": "PropertyValue", "name": "중개사무소 등록번호", "value": "제41450-2025-00073호" },
@@ -204,6 +205,13 @@ button,a{-webkit-tap-highlight-color:transparent}
 .brand-logo img{display:block; width:100%; height:100%; object-fit:contain; transform:scale(1.08); filter:drop-shadow(0 0 2px rgba(251,191,36,.55))}
 .mainnav{display:flex; align-items:center; gap:2px; order:3; flex:1 0 100%; overflow-x:auto; scrollbar-width:none; min-width:0}
 .mainnav::-webkit-scrollbar{display:none}
+.topbar.nav-overflow .mainnav{
+  -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px), rgba(0,0,0,0) 100%);
+  mask-image:linear-gradient(90deg,#000 calc(100% - 28px), rgba(0,0,0,0) 100%);
+}
+.topbar.nav-overflow.nav-end .mainnav{
+  -webkit-mask-image:none; mask-image:none;
+}
 .mainnav a{
   flex:none; display:inline-flex; align-items:center; min-height:44px; padding:0 12px;
   color:var(--text-2); font-size:.9rem; font-weight:700; text-decoration:none; white-space:nowrap;
@@ -212,7 +220,7 @@ button,a{-webkit-tap-highlight-color:transparent}
 .mainnav a:hover{color:var(--text); background:rgba(148,163,184,.12)}
 .mainnav a:focus-visible{outline:2px solid var(--cyan); outline-offset:2px}
 .nav-ctas{flex:none; margin-left:auto; display:flex; align-items:center; gap:6px; min-width:0}
-.nav-kakao,.nav-ntalk{
+.nav-kakao,.nav-ntalk,.nav-call{
   flex:none; display:inline-flex; align-items:center; justify-content:center; gap:6px;
   min-height:44px; padding:0 14px; border-radius:12px;
   font-weight:800; font-size:.9rem; text-decoration:none; white-space:nowrap;
@@ -220,20 +228,46 @@ button,a{-webkit-tap-highlight-color:transparent}
 }
 .nav-kakao{background:var(--kakao); color:var(--kakao-ink)}
 .nav-ntalk{background:var(--ntalk); color:var(--ntalk-ink)}
-.nav-kakao:hover,.nav-ntalk:hover{filter:brightness(1.04)}
-.nav-kakao:active,.nav-ntalk:active{transform:scale(.96)}
-.nav-kakao:focus-visible,.nav-ntalk:focus-visible{outline:2px solid var(--cyan); outline-offset:2px}
+.nav-call{
+  background:linear-gradient(180deg,#FBBF24,#F59E0B); color:var(--amber-ink);
+  border:1px solid rgba(180,83,9,.35); box-shadow:0 4px 12px rgba(245,158,11,.18), inset 0 1px 0 rgba(255,255,255,.4);
+}
+.nav-call .num{font-family:var(--font-num); font-weight:700; font-size:1.1em; letter-spacing:.02em}
+.nav-kakao:hover,.nav-ntalk:hover,.nav-call:hover{filter:brightness(1.04)}
+.nav-kakao:active,.nav-ntalk:active,.nav-call:active{transform:scale(.96)}
+.nav-kakao:focus-visible,.nav-ntalk:focus-visible,.nav-call:focus-visible{outline:2px solid var(--cyan); outline-offset:2px}
 @media (max-width:599px){
   html{scroll-padding-top:170px}
   .topbar-in{row-gap:8px}
-  .nav-ctas{order:2; flex:1 0 100%; margin-left:0; gap:8px}
-  .nav-ctas > a{flex:1 1 0; padding:0 10px}
+  .nav-ctas{order:2; flex:1 0 100%; margin-left:0; gap:6px}
+  .nav-ctas > a{flex:1 1 auto; padding:0 7px; font-size:.78rem; gap:4px}
+  .nav-ctas > a svg{width:13px; height:13px}
+  .mainnav{gap:0; justify-content:space-between}
+  .mainnav a{font-size:.8rem; padding:0 6px}
+}
+@media (max-width:389px){
+  .nav-ctas > a{padding:0 6px}
+  .nav-ctas > a svg{display:none}
+  .mainnav a{font-size:.76rem; padding:0 4px}
+}
+@media (max-width:339px){
+  .nav-ctas{flex-wrap:wrap}
+  .nav-ctas > a{flex:1 1 calc(50% - 3px)}
+  .nav-ctas > a.nav-call{flex:1 1 100%}
 }
 @media (min-width:900px){
-  .topbar-in{flex-wrap:nowrap; min-height:64px}
-  .mainnav{order:0; flex:1 1 auto; justify-content:center; overflow:visible}
-  .mainnav a{font-size:.95rem; padding:0 14px}
-  .nav-ctas{margin-left:0}
+  .topbar-in{flex-wrap:nowrap; min-height:64px; column-gap:12px}
+  .brand b{font-size:1.02rem}
+  .mainnav{order:0; flex:1 1 auto; justify-content:center; overflow:visible; gap:0}
+  .mainnav a{font-size:.9rem; padding:0 10px}
+  .nav-ctas{margin-left:0; gap:6px}
+  .nav-ctas > a{padding:0 10px; font-size:.84rem; gap:5px}
+}
+@media (min-width:900px) and (max-width:1119px){
+  html{scroll-padding-top:128px}
+  .topbar-in{flex-wrap:wrap; row-gap:2px; column-gap:12px}
+  .mainnav{order:3; flex:1 0 100%; justify-content:center; overflow-x:auto}
+  .nav-ctas{margin-left:auto}
 }
 
 /* ---------- hero ---------- */
@@ -743,23 +777,39 @@ button,a{-webkit-tap-highlight-color:transparent}
 .summary-tag{font-size:.76rem; font-weight:700; color:var(--cyan-text); padding:4px 8px; border:1px solid var(--cyan-line); border-radius:6px; line-height:1.2; background:rgba(11,17,32,.5)}
 .summary-text{margin:0; font-size:.98rem; font-weight:600; color:var(--text-2); line-height:1.5}
 .summary-text strong{color:var(--amber-hi); font-weight:800}
-.inq-actions{display:grid; grid-template-columns:minmax(0,1fr); gap:10px}
-@media (min-width:600px){
-  .inq-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .inq-actions .btn-call{grid-column:1 / -1}
+.inq-actions{display:flex; flex-direction:column; gap:8px}
+.inq-actions > .btn, .inq-copy{width:100%}
+.inq-direct{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px}
+.inq-direct .btn{padding:10px 4px; gap:4px; font-size:.86rem; word-break:keep-all; line-height:1.3; white-space:nowrap}
+.inq-direct .btn svg{flex:none; width:18px; height:18px}
+.inq-direct .btn-call .num{font-family:var(--font-num); font-weight:700; font-size:1.06em; letter-spacing:.02em}
+.inq-copy-status{margin:0; font-size:.86rem; font-weight:600; line-height:1.55; color:var(--cyan-text); word-break:keep-all}
+.inq-copy-status.is-ok{color:#FDE68A}
+.inq-copy-status.is-error{color:var(--cyan-text)}
+.inq-fallback{
+  width:100%; min-height:64px; padding:10px 12px; border-radius:12px;
+  border:1px solid var(--line-2); background:rgba(11,17,32,.72); color:var(--text);
+  font-family:var(--font-body); font-size:.9rem; font-weight:600; line-height:1.5; resize:none;
 }
-@media (min-width:900px){
-  .inq-actions{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .inq-actions .btn-call{grid-column:auto}
-}
-.prompt-link{
+.copy-link{
   align-self:flex-start; display:inline-flex; align-items:center; gap:8px;
-  min-height:44px; padding:8px 2px; color:var(--cyan);
-  font-size:.94rem; font-weight:700; text-decoration:none;
-  border-bottom:1px dashed rgba(56,189,248,.45);
+  min-height:44px; padding:8px 2px; margin:0; border:0; border-bottom:1px dashed rgba(56,189,248,.45);
+  background:transparent; color:var(--cyan); font-family:var(--font-body);
+  font-size:.94rem; font-weight:700; text-decoration:none; cursor:pointer; text-align:left;
 }
-.prompt-link:hover{color:var(--cyan-text)}
-.prompt-link:focus-visible{outline:2px solid var(--cyan); outline-offset:3px; border-radius:4px}
+.copy-link:hover{color:var(--cyan-text)}
+.copy-link:focus-visible{outline:2px solid var(--cyan); outline-offset:3px; border-radius:4px}
+.toast{
+  position:fixed; left:50%; bottom:calc(20px + env(safe-area-inset-bottom)); z-index:100;
+  transform:translate(-50%, 14px); max-width:min(380px, calc(100vw - 32px));
+  padding:12px 16px; border-radius:14px; background:rgba(11,20,38,.96);
+  border:1px solid var(--amber-line); color:var(--text);
+  font-size:.9rem; font-weight:700; line-height:1.45; text-align:center; word-break:keep-all;
+  box-shadow:0 12px 30px rgba(2,6,18,.55); opacity:0; pointer-events:none;
+  transition:opacity .2s ease, transform .2s ease;
+}
+.toast.is-show{opacity:1; transform:translate(-50%, 0)}
+.toast.is-error{border-color:var(--cyan-line); color:var(--cyan-text)}
 
 .checklist{margin-top:14px}
 .checklist-head{display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:6px 16px; margin-bottom:12px}
@@ -918,6 +968,10 @@ html.modal-open, html.modal-open body{overflow:hidden}
         <a class="nav-ntalk" href="https://talk.naver.com/ct/wh0jqs4" target="_blank" rel="noopener noreferrer">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><path d="M8 11.5h.01M12 11.5h.01M16 11.5h.01" stroke-width="3"/></svg>
           네이버 톡톡
+        </a>
+        <a class="nav-call" href="tel:031-796-3657">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          전화 상담 <span class="num">031-796-3657</span>
         </a>
       </div>
     </div>
@@ -1097,10 +1151,10 @@ html.modal-open, html.modal-open body{overflow:hidden}
           </a>
         </div>
         <p class="store-fine">상가 매물은 현장 확인과 임대인 협의에 따라 수시로 변동되므로, 실시간 확보매물은 상담 때 바로 안내합니다.</p>
-        <a class="prompt-link" href="prompt:미사역 백호 부동산 상가 창을 보고 상가 상담을 요청했어요. 업종·희망 면적·예산을 여쭤보고 맞는 상가 확보매물을 찾아 주세요.">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4Z"/></svg>
-          상가 조건을 백호에게 보내기
-        </a>
+        <button type="button" class="copy-link store-copy" id="store-copy" data-copy="안녕하세요, 미사역 백호 부동산에 상가 상담 요청합니다. 업종·희망 면적·예산에 맞는 상가 확보매물을 안내해 주세요.">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          상가 상담 문구 복사하기
+        </button>
       </div>
     </section>
 
@@ -1127,7 +1181,7 @@ html.modal-open, html.modal-open body{overflow:hidden}
             <div class="info-row"><dt>이메일</dt><dd>misatower3254@naver.com</dd></div>
             <div class="info-row"><dt>카카오톡</dt><dd><a href="https://pf.kakao.com/_axlmmX/chat">미사역백호공인중개사사무소 채널</a></dd></div>
             <div class="info-row"><dt>네이버 톡톡</dt><dd><a href="https://talk.naver.com/ct/wh0jqs4" target="_blank" rel="noopener noreferrer">미사역백호공인중개사사무소 채널</a></dd></div>
-            <div class="info-row"><dt>블로그</dt><dd><a href="https://blog.naver.com/shin_sojang">신소장의 부동산노트</a></dd></div>
+            <div class="info-row"><dt>블로그</dt><dd><a href="https://blog.naver.com/shin_sojang" target="_blank" rel="noopener noreferrer">신소장의 부동산노트</a></dd></div>
             <div class="info-row"><dt>등록번호</dt><dd>중개사무소 제41450-2025-00073호 · 사업자 316-19-02657</dd></div>
           </dl>
           <div class="info-actions">
@@ -1210,23 +1264,27 @@ html.modal-open, html.modal-open body{overflow:hidden}
           <p class="summary-text"><strong id="inq-type-readout">공장·창고 구하기</strong> · <strong id="inq-region-readout">진건·배양</strong> 조건으로 상담을 요청합니다.</p>
         </div>
         <div class="inq-actions">
-          <a class="btn btn-amber btn-lg btn-call" href="tel:010-2481-3657">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-            전화 바로 연결
-          </a>
-          <a class="btn btn-kakao btn-lg" href="https://pf.kakao.com/_axlmmX/chat">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-            카카오톡으로 문의
-          </a>
+          <button type="button" class="btn btn-amber btn-lg inq-copy" id="inq-copy">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            선택한 조건 문구 복사하기
+          </button>
+          <div class="inq-direct">
+            <a class="btn btn-kakao btn-lg" href="https://pf.kakao.com/_axlmmX/chat" id="inq-kakao">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              카카오톡 채널 상담
+            </a>
+            <a class="btn btn-amber btn-lg btn-call" href="tel:031-796-3657" id="inq-call">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              전화 <span class="num">031-796-3657</span>
+            </a>
+          </div>
           <a class="btn btn-ntalk btn-lg" href="https://talk.naver.com/ct/wh0jqs4" target="_blank" rel="noopener noreferrer">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><path d="M8 11.5h.01M12 11.5h.01M16 11.5h.01" stroke-width="3"/></svg>
             네이버 톡톡으로 문의
           </a>
         </div>
-        <a class="prompt-link" href="prompt:미사역 백호 부동산 홈페이지에서 맞춤 문의 조건을 골랐어요. 저장해 둔 문의 유형과 권역을 확인해서 상담해 주세요.">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4Z"/></svg>
-          선택한 조건을 백호에게 보내기
-        </a>
+        <p class="inq-copy-status" id="inq-copy-status" role="status" aria-live="polite" hidden></p>
+        <textarea class="inq-fallback" id="inq-fallback" rows="2" readonly aria-label="복사할 상담 문구" hidden></textarea>
       </div>
 
       <!-- checklist -->
@@ -1326,6 +1384,7 @@ html.modal-open, html.modal-open body{overflow:hidden}
 </div>
 
 <noscript><p style="padding:16px;text-align:center;color:#CBD5E1">매물 목록과 권역 비교를 보려면 스크립트를 켜 주세요.</p></noscript>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 (function(){
@@ -1737,7 +1796,11 @@ html.modal-open, html.modal-open body{overflow:hidden}
     if (region === 'misa') {
       state.category = 'store';
       state.type = '상가';
-    } else if (region !== 'all' && state.category === 'store') {
+    } else if (region === 'all') {
+      /* 전체로 돌아오면 매물 탭도 공장·창고(전체 유형)로 함께 초기화한다 */
+      state.category = 'factory';
+      if (state.type === '상가') state.type = '전체';
+    } else if (state.category === 'store') {
       state.category = 'factory';
       if (state.type === '상가') state.type = '전체';
     }
@@ -2017,14 +2080,17 @@ html.modal-open, html.modal-open body{overflow:hidden}
   function resetAll(){
     state.region = 'all';
     state.type = '전체';
+    state.category = 'factory';
     state.query = '';
     qInput.value = '';
     qClear.hidden = true;
     if (qField && qField.classList) qField.classList.remove('has-value');
     saveSession('baekho.region', 'all');
     saveSession('baekho.type', '전체');
+    saveSession('baekho.listingTab', 'factory');
     paintTypeChips();
     renderRegion();
+    renderCategory();
     applyFilters();
   }
   resetBtn.addEventListener('click', resetAll);
@@ -2162,12 +2228,119 @@ html.modal-open, html.modal-open body{overflow:hidden}
   renderInquiry();
 
   /* =========================================================
+     9b) Copy inquiry text (clipboard API + textarea fallback)
+     ========================================================= */
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(message, isError){
+    if (!toastEl) return;
+    toastEl.textContent = message;
+    toastEl.classList.toggle('is-error', !!isError);
+    toastEl.classList.add('is-show');
+    if (toastTimer) window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function(){ toastEl.classList.remove('is-show'); }, 2800);
+  }
+  function legacyCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '0';
+    ta.style.left = '-9999px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function copyText(text, onOk, onFail){
+    function runFallback(){
+      if (legacyCopy(text)) { if (onOk) onOk(); }
+      else if (onFail) onFail();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function(){ if (onOk) onOk(); }, runFallback);
+    } else {
+      runFallback();
+    }
+  }
+
+  var inqCopy = document.getElementById('inq-copy');
+  var inqStatus = document.getElementById('inq-copy-status');
+  var inqFallback = document.getElementById('inq-fallback');
+  function inquiryMessage(){
+    return '안녕하세요, 미사역 백호 부동산에 ' + inqType + ' / ' + inqRegion + ' 조건으로 상담 요청합니다.';
+  }
+  function setInqStatus(text, kind){
+    if (!inqStatus) return;
+    inqStatus.textContent = text;
+    inqStatus.hidden = false;
+    inqStatus.classList.toggle('is-ok', kind === 'ok');
+    inqStatus.classList.toggle('is-error', kind === 'error');
+  }
+  if (inqCopy) {
+    inqCopy.addEventListener('click', function(){
+      var msg = inquiryMessage();
+      copyText(msg, function(){
+        if (inqFallback) inqFallback.hidden = true;
+        setInqStatus('복사 완료 — 위 문구를 카카오톡 채널 상담이나 전화로 붙여넣어 보내 주세요.', 'ok');
+        showToast('상담 문구가 복사되었습니다', false);
+      }, function(){
+        setInqStatus('자동 복사가 되지 않았습니다. 아래 문구를 길게 눌러 복사해 주세요.', 'error');
+        if (inqFallback) {
+          inqFallback.value = msg;
+          inqFallback.hidden = false;
+          inqFallback.focus();
+          inqFallback.select();
+        }
+        showToast('복사가 안 되면 아래 문구를 길게 눌러 주세요', true);
+      });
+    });
+  }
+
+  var storeCopy = document.getElementById('store-copy');
+  if (storeCopy) {
+    storeCopy.addEventListener('click', function(){
+      var msg = storeCopy.getAttribute('data-copy') || '';
+      copyText(msg, function(){
+        showToast('상가 상담 문구가 복사되었습니다', false);
+      }, function(){
+        showToast('복사가 되지 않았습니다. 카카오톡이나 전화로 문의해 주세요', true);
+      });
+    });
+  }
+
+  /* =========================================================
+     9c) Top menu overflow hint (right fade when scrollable)
+     ========================================================= */
+  var mainNav = document.querySelector('.mainnav');
+  var topBar = document.querySelector('.topbar');
+  function updateNavHint(){
+    if (!mainNav || !topBar) return;
+    var over = mainNav.scrollWidth > mainNav.clientWidth + 1;
+    topBar.classList.toggle('nav-overflow', over);
+    topBar.classList.toggle('nav-end', mainNav.scrollLeft + mainNav.clientWidth >= mainNav.scrollWidth - 1);
+  }
+  if (mainNav) {
+    mainNav.addEventListener('scroll', updateNavHint, { passive: true });
+    window.addEventListener('resize', updateNavHint, { passive: true });
+    window.addEventListener('load', updateNavHint);
+    if (window.ResizeObserver) {
+      try { new ResizeObserver(updateNavHint).observe(mainNav); } catch (e) {}
+    }
+  }
+
+  /* =========================================================
      10) Initial paint
      ========================================================= */
   paintTypeChips();
   renderRegion();
   renderCategory();
   applyFilters();
+  updateNavHint();
 })();
 </script>
 </body>
