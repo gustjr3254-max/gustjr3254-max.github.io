@@ -270,13 +270,13 @@ button,a{-webkit-tap-highlight-color:transparent}
 .hero-neon-ring{
   position:absolute; inset:-4%; border-radius:50%; pointer-events:none;
   background:conic-gradient(from 0deg,
-    rgba(232,194,130,0) 0deg,
-    rgba(232,194,130,.20) 46deg,
-    rgba(208,158,92,.07) 96deg,
-    rgba(232,194,130,0) 150deg,
-    rgba(208,158,92,.16) 230deg,
-    rgba(232,194,130,0) 312deg,
-    rgba(232,194,130,0) 360deg);
+    rgba(236,196,130,0) 0deg,
+    rgba(236,196,130,.22) 46deg,
+    rgba(212,160,92,.08) 96deg,
+    rgba(236,196,130,0) 150deg,
+    rgba(212,160,92,.18) 230deg,
+    rgba(236,196,130,0) 312deg,
+    rgba(236,196,130,0) 360deg);
   -webkit-mask-image:radial-gradient(circle at 50% 50%, rgba(0,0,0,0) 55%, #000 61%, #000 66%, rgba(0,0,0,0) 72%);
   mask-image:radial-gradient(circle at 50% 50%, rgba(0,0,0,0) 55%, #000 61%, #000 66%, rgba(0,0,0,0) 72%);
   animation:neonRingSpin 56s linear infinite, neonRingPulse 9.6s ease-in-out infinite;
@@ -285,7 +285,7 @@ button,a{-webkit-tap-highlight-color:transparent}
 .hero-neon-halo{
   position:absolute; inset:-30% -22%;
   background:
-    radial-gradient(circle at 50% 50%, rgba(232,194,132,.22) 0%, rgba(210,158,94,.12) 32%, rgba(182,130,68,.05) 54%, rgba(182,130,68,0) 74%);
+    radial-gradient(circle at 50% 50%, rgba(236,190,118,.28) 0%, rgba(214,154,80,.15) 32%, rgba(186,128,60,.06) 54%, rgba(186,128,60,0) 74%);
   filter:blur(6px);
   animation:neonHalo 9.5s ease-in-out infinite;
   will-change:opacity, transform;
@@ -308,7 +308,7 @@ button,a{-webkit-tap-highlight-color:transparent}
 }
 .hero-neon-img{
   position:relative; display:block; width:50%; height:50%; object-fit:contain;
-  opacity:.32; filter:saturate(1.03) sepia(.05);
+  opacity:.32; filter:sepia(.85) saturate(2.6) hue-rotate(-20deg) brightness(1.02);
 }
 @keyframes neonHalo{
   0%,100%{opacity:.72; transform:scale(.985)}
