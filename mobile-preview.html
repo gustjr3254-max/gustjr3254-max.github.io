@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mobile preview harness (temporary)</title>
+<style>
+  html,body{margin:0;background:#1b1f2a}
+  .stage{display:flex;justify-content:center;padding:24px 0}
+  iframe{width:390px;height:844px;border:0;border-radius:26px;background:#142B57;box-shadow:0 12px 40px rgba(0,0,0,.5)}
+</style>
+</head>
+<body>
+<div class="stage"><iframe id="f" src="https://gustjr3254-max.github.io/?v=bright3m" title="mobile preview"></iframe></div>
+<script>
+  var p = new URLSearchParams(location.search);
+  var w = p.get('w'); if (w) document.getElementById('f').style.width = w + 'px';
+  var h = p.get('h'); if (h) document.getElementById('f').style.height = h + 'px';
+  var f = document.getElementById('f');
+  f.addEventListener('load', function(){
+    try {
+      var d = f.contentWindow.document;
+      if (p.get('sec')) {
+        var el = d.getElementById(p.get('sec'));
+        if (el) setTimeout(function(){ f.contentWindow.scrollTo(0, el.getBoundingClientRect().top + f.contentWindow.pageYOffset - 12); }, 300);
+      } else if (p.get('y')) {
+        setTimeout(function(){ f.contentWindow.scrollTo(0, parseInt(p.get('y'), 10)); }, 300);
+      }
+    } catch(e) {}
+  });
+</script>
+</body>
+</html>
