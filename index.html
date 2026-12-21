@@ -249,12 +249,12 @@ button,a{-webkit-tap-highlight-color:transparent}
 }
 .hero-shade{
   position:absolute; inset:0; z-index:1; pointer-events:none;
-  background:linear-gradient(90deg, rgba(6,14,34,.82) 0%, rgba(8,18,42,.52) 40%, rgba(8,18,42,.14) 66%, rgba(8,18,42,0) 86%);
+  background:linear-gradient(90deg, rgba(6,14,34,.84) 0%, rgba(8,18,42,.48) 30%, rgba(8,18,42,.10) 50%, rgba(8,18,42,0) 64%);
   -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 66%,rgba(0,0,0,0) 88%);
   mask-image:linear-gradient(180deg,#000 0%,#000 66%,rgba(0,0,0,0) 88%);
 }
 @media (max-width:759px){
-  .hero-shade{background:linear-gradient(180deg, rgba(6,14,34,.58) 0%, rgba(6,14,34,.36) 40%, rgba(6,14,34,.10) 72%, rgba(5,12,30,.30) 100%)}
+  .hero-shade{background:linear-gradient(180deg, rgba(6,14,34,.54) 0%, rgba(6,14,34,.26) 40%, rgba(6,14,34,.04) 70%, rgba(5,12,30,.26) 100%)}
 }
 /* neon 白虎 — fixed full-page backdrop, bright golden neon glow */
 .hero-neon{
@@ -272,10 +272,10 @@ button,a{-webkit-tap-highlight-color:transparent}
   position:absolute; inset:-4%; border-radius:50%; pointer-events:none;
   background:conic-gradient(from 0deg,
     rgba(251,191,36,0) 0deg,
-    rgba(251,191,36,.46) 46deg,
-    rgba(245,158,11,.18) 96deg,
+    rgba(251,191,36,.56) 46deg,
+    rgba(245,158,11,.22) 96deg,
     rgba(251,191,36,0) 150deg,
-    rgba(245,158,11,.38) 230deg,
+    rgba(245,158,11,.48) 230deg,
     rgba(251,191,36,0) 312deg,
     rgba(251,191,36,0) 360deg);
   -webkit-mask-image:radial-gradient(circle at 50% 50%, rgba(0,0,0,0) 55%, #000 61%, #000 66%, rgba(0,0,0,0) 72%);
@@ -286,7 +286,7 @@ button,a{-webkit-tap-highlight-color:transparent}
 .hero-neon-halo{
   position:absolute; inset:-30% -22%;
   background:
-    radial-gradient(circle at 50% 50%, rgba(251,191,36,.46) 0%, rgba(251,191,36,.24) 26%, rgba(245,158,11,.10) 48%, rgba(245,158,11,0) 72%),
+    radial-gradient(circle at 50% 50%, rgba(251,191,36,.52) 0%, rgba(251,191,36,.28) 26%, rgba(245,158,11,.12) 48%, rgba(245,158,11,0) 72%),
     radial-gradient(circle at 48% 45%, rgba(186,230,253,.16) 0%, rgba(125,211,252,.06) 26%, rgba(56,189,248,0) 58%);
   filter:blur(4px);
   animation:neonHalo 6.8s ease-in-out infinite;
@@ -299,19 +299,19 @@ button,a{-webkit-tap-highlight-color:transparent}
   -webkit-mask-image:radial-gradient(circle at 50% 50%, #000 0%, #000 34%, rgba(0,0,0,.72) 46%, rgba(0,0,0,.28) 56%, rgba(0,0,0,0) 65%);
   mask-image:radial-gradient(circle at 50% 50%, #000 0%, #000 34%, rgba(0,0,0,.72) 46%, rgba(0,0,0,.28) 56%, rgba(0,0,0,0) 65%);
   filter:
-    brightness(1.16) contrast(1.08) saturate(1.22)
-    drop-shadow(0 0 2px rgba(255,246,214,.95))
-    drop-shadow(0 0 7px rgba(251,191,36,.88))
-    drop-shadow(0 0 16px rgba(251,191,36,.66))
-    drop-shadow(0 0 34px rgba(245,158,11,.50))
-    drop-shadow(0 0 68px rgba(251,191,36,.30));
+    brightness(1.18) contrast(1.08) saturate(1.28)
+    drop-shadow(0 0 2px rgba(255,246,214,.98))
+    drop-shadow(0 0 8px rgba(251,191,36,.95))
+    drop-shadow(0 0 18px rgba(251,191,36,.80))
+    drop-shadow(0 0 38px rgba(245,158,11,.58))
+    drop-shadow(0 0 78px rgba(251,191,36,.36));
   opacity:1;
   animation:neonBreathe 6.4s ease-in-out infinite;
   will-change:opacity;
 }
 .hero-neon-img{
   position:relative; display:block; width:50%; height:50%; object-fit:contain;
-  opacity:.8; filter:brightness(1.04) saturate(1.12);
+  opacity:1; filter:sepia(.55) saturate(2.2) hue-rotate(-12deg) brightness(1.14) contrast(1.04);
 }
 @keyframes neonHalo{
   0%,100%{opacity:.82; transform:scale(.98)}
@@ -374,14 +374,14 @@ button,a{-webkit-tap-highlight-color:transparent}
   font-family:var(--font-display); font-weight:400;
   font-size:clamp(2.25rem, 6.6vw, 4.35rem); line-height:1.1; letter-spacing:-.005em;
   margin:0 0 18px; text-wrap:balance; color:var(--text);
-  text-shadow:0 2px 24px rgba(2,6,18,.55);
+  text-shadow:0 2px 24px rgba(2,6,18,.62), 0 1px 4px rgba(2,6,18,.55);
 }
 .hero-title .hl{color:var(--amber-hi)}
 @media (min-width:900px){ .hero-title{font-size:clamp(2.3rem, 3.7vw, 3.5rem)} }
 .hero-sub{
   margin:0 0 14px; max-width:60ch;
   font-size:clamp(1rem,2.3vw,1.2rem); font-weight:600; line-height:1.62; color:var(--text-2);
-  text-wrap:pretty; text-shadow:0 1px 12px rgba(4,10,24,.62);
+  text-wrap:pretty; text-shadow:0 1px 12px rgba(4,10,24,.72), 0 1px 2px rgba(4,10,24,.5);
 }
 .rep{
   display:flex; align-items:flex-start; gap:8px; margin:0 0 22px;
