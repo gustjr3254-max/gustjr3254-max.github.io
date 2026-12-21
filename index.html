@@ -253,7 +253,6 @@ button,a{-webkit-tap-highlight-color:transparent}
   .hero-grid{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr); gap:clamp(26px,3.6vw,46px)}
   .hero-copy{max-width:none}
   .hero-visual{width:100%; max-width:430px; justify-self:end}
-  .hero-title{font-size:clamp(2.35rem, 4.5vw, 3.95rem)}
 }
 .hero-title{
   font-family:var(--font-display); font-weight:400;
@@ -262,6 +261,7 @@ button,a{-webkit-tap-highlight-color:transparent}
   text-shadow:0 2px 24px rgba(2,6,18,.55);
 }
 .hero-title .hl{color:var(--amber-hi)}
+@media (min-width:900px){ .hero-title{font-size:clamp(2.3rem, 3.7vw, 3.5rem)} }
 .hero-sub{
   margin:0 0 14px; max-width:60ch;
   font-size:clamp(1rem,2.3vw,1.2rem); font-weight:600; line-height:1.62; color:var(--text-2);
