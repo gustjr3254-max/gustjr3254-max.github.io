@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>preview harness (temporary)</title>
+<style>
+  html,body{margin:0;background:#0B1120}
+  .stage{display:flex;justify-content:center;padding:0}
+  iframe{width:1280px;height:900px;border:0;display:block;background:#0B1120}
+</style>
+</head>
+<body>
+<div class="stage"><iframe id="f" src="https://gustjr3254-max.github.io/?v=bright1" title="preview"></iframe></div>
+<script>
+  var p = new URLSearchParams(location.search);
+  var f = document.getElementById('f');
+  var w = p.get('w'), h = p.get('h');
+  if (w) f.style.width = w + 'px';
+  if (h) f.style.height = h + 'px';
+  if (p.get('v')) f.src = 'https://gustjr3254-max.github.io/?v=' + encodeURIComponent(p.get('v'));
+  f.addEventListener('load', function(){
+    try {
+      var d = f.contentWindow.document;
+      if (p.get('y')) setTimeout(function(){ f.contentWindow.scrollTo(0, parseInt(p.get('y'), 10)); }, 400);
+    } catch(e) {}
+  });
+</script>
+</body>
+</html>
