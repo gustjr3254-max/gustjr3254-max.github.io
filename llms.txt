@@ -61,9 +61,9 @@
 - [블로그 — 신소장의 부동산노트](https://blog.naver.com/shin_sojang)
 - [홈페이지](https://gustjr3254-max.github.io/)
 
-## 아파트·오피스텔 전용 페이지 (/misa/)
+## 아파트·오피스텔 전용 페이지 (/home/)
 
-- 주소: https://gustjr3254-max.github.io/misa/
+- 주소: https://gustjr3254-max.github.io/home/
 - 제목: 미사역 백호 부동산 · 아파트·오피스텔
 - 소개: 미사강변 아파트·오피스텔, 시세와 권리를 알고 고릅니다. 미사역 초역세권 오피스텔 매물과 생활권별 비교, 전·월세 보증보험·계약 체크리스트를 안내한다.
 
