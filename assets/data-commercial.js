@@ -1,7 +1,10 @@
 /* =========================================================
-   신소장 부동산 · 비주거(공장·창고·상가) 매물 데이터
+   신소장 부동산 · 공장·창고·상가 매물 데이터
    - 매물을 내리려면 LISTINGS에서 { ... } 한 덩어리를 지우면 됩니다.
    - 새 매물은 같은 형식으로 추가하면 목록, 건수, 도면, 구조화 데이터에 함께 반영됩니다.
+   - 사진(선택): photos:['assets/photos/파일.jpg', ...]  넣으면 16:10 갤러리와 크게 보기가 자동으로 나옵니다.
+   - 영상(선택): video:'유튜브 또는 쇼츠 링크'  넣으면 상세 창에 현장 영상이 나옵니다.
+   - 사진과 영상에도 동·호실이 보이지 않게 확인해 주세요.
    ========================================================= */
 var REGION_ORDER = ['jingeon', 'wabu', 'onam', 'misa'];
 var FIELD_LABELS = { traffic:'교통', access:'차량 진입', area:'주력 면적', price:'시세', point:'입지 포인트' };
@@ -50,7 +53,7 @@ var REGIONS = {
 
 var LISTINGS = [
   {
-    id:'onam-583-5', region:'onam', type:'공장',
+    id:'onam-1', region:'onam', type:'공장',
     title:'오남읍 오남리 공장',
     price:{ kind:'월세', deposit:'3,000만', monthly:'250만' },
     area:'연 245.23㎡ · 대 1,148㎡',
@@ -59,7 +62,7 @@ var LISTINGS = [
     note:'넓은 대지 위 공장동으로, 제조·소규모 생산과 상하차·야적이 필요한 사업에 맞습니다.'
   },
   {
-    id:'jingeon-475-1', region:'jingeon', type:'창고',
+    id:'jingeon-1', region:'jingeon', type:'창고',
     title:'진건읍 배양리 대형 창고',
     price:{ kind:'월세', deposit:'1억 5,000만', monthly:'950만' },
     area:'연 701.66㎡ · 대 1,171㎡',
@@ -68,7 +71,7 @@ var LISTINGS = [
     note:'배양리 물류 권역의 대지형 창고로 대형 화물차량 진입이 가능합니다.'
   },
   {
-    id:'jingeon-513-1', region:'jingeon', type:'창고',
+    id:'jingeon-2', region:'jingeon', type:'창고',
     title:'진건읍 배양리 물류 창고',
     price:{ kind:'월세', deposit:'1억', monthly:'700만' },
     area:'연 1,048.40㎡ · 대 947㎡',
@@ -77,7 +80,7 @@ var LISTINGS = [
     note:'배양리 일대에서 33개 중개사가 동시에 게재한 남양주 최다 관심 매물입니다.'
   },
   {
-    id:'wabu-309-9', region:'wabu', type:'창고',
+    id:'wabu-1', region:'wabu', type:'창고',
     title:'와부읍 월문리 1층 일부 창고',
     price:{ kind:'월세', deposit:'2,300만', monthly:'230만' },
     area:'연 461.36㎡ · 대 793㎡',
