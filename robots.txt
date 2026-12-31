@@ -1,4 +1,4 @@
-# 신소장 부동산: https://gustjr3254-max.github.io/
+# 신소장 부동산: http://shinsojang3657.com/
 User-agent: *
 Allow: /
 
@@ -24,4 +24,4 @@ Allow: /
 User-agent: Yeti
 Allow: /
 
-Sitemap: https://gustjr3254-max.github.io/sitemap.xml
+Sitemap: http://shinsojang3657.com/sitemap.xml
