@@ -216,7 +216,7 @@
   /* ---------- 5-1) 단면·입면 도면 ---------- */
   var floors = $('#floors');
   if (floors) (function(){
-    var N = 24, h = 14, y0 = 400, x = 470, w = 260, g = '', bands = [['고층', 16, 24], ['중층', 8, 16], ['저층', 0, 8]];
+    var N = 24, h = 14, y0 = 400, x = 470, w = 260, g = '', bands = [['저층', 0, 8], ['중층', 8, 16], ['고층', 16, 24]];
     function p(d, c){ return '<path class="ln' + (c || '') + '" pathLength="1" d="' + d + '"/>'; }
     bands.forEach(function(b){
       var top = y0 - b[2] * h, d = '', win = '';
