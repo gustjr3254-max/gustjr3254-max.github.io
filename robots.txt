@@ -1,4 +1,4 @@
-# 미사역 백호 부동산 — https://gustjr3254-max.github.io/
+# 신소장 부동산: https://gustjr3254-max.github.io/
 User-agent: *
 Allow: /
 
