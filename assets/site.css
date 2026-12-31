@@ -370,7 +370,8 @@ dialog[open]::backdrop{animation:fade .6s}
 .top-ask:hover{background:var(--gold-2);color:var(--ink)}
 .anchors{align-items:center}
 
-/* ---------- 히어로: 사진 위 실측선 ---------- */
+/* ---------- 히어로: 사진 위 실측선 숨김 (로고·배경 깔끔하게) ---------- */
+.trace{display:none!important}
 .hero{container-type:size}
 .hero-stage{position:absolute;z-index:-3;aspect-ratio:1.6;width:max(100cqw,160cqh);left:72%;top:60%;transform:translate(-72%,-60%) translate3d(calc(var(--mx,0)*-10px),calc(var(--my,0)*-6px),0);will-change:transform}
 .hero-stage .hero-img{z-index:0}
