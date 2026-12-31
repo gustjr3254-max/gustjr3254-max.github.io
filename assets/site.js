@@ -84,23 +84,26 @@
   function toNum(s){ var m = String(s).replace(/,/g, '').match(/[\d.]+/); return m ? +m[0] : 0; }
   function svg(label, body, vb){ return '<svg viewBox="' + (vb || '0 0 240 180') + '" role="img" aria-label="' + label + '">' + body + '</svg>'; }
 
+  /* 정확한 층·호실은 그리지 않습니다. 층대(저층·중층·고층)만 띠로 강조합니다.
+     (과거 형식 '호실·층'에 번호가 남아 있어도 숫자는 읽지 않고 층대 단어와 총 층수만 사용) */
   function tower(it, big){
-    var fl = spec(it, '호실·층'), ho = toNum((fl.match(/\d+(?=호)/) || [0])[0]);
-    var floor = Math.floor(ho / 100), all = toNum((fl.match(/\/\s*(\d+)층/) || [0, 0])[1]);
-    if (!floor || !all) return svg('건물 입면 개념도', '<path class="d-l" d="M80 160V50h80v110M30 160h180"/>');
+    var fl = spec(it, '호실·층') || spec(it, '층·규모'), band = (fl.match(/(초고층|고층|중층|저층)/) || [])[1] || '';
+    var all = toNum((fl.match(/\/\s*(\d+)\s*층/) || fl.match(/지상\s*(\d+)\s*층/) || [0, 0])[1]);
+    if (!band || !all) return svg('건물 입면 개념도', '<path class="d-l" d="M80 160V50h80v110M30 160h180"/>');
     var h = 4.35, w = 70, x = 78, y0 = 160, top = y0 - all * h, f = '', bays = 7, bw = w / bays, i;
     for (i = 1; i < all; i++) f += 'M' + x + ' ' + (y0 - i * h).toFixed(2) + 'h' + w;
     for (i = 1; i < bays; i++) f += 'M' + (x + i * bw).toFixed(2) + ' ' + top.toFixed(2) + 'V' + y0;
-    var uy = y0 - floor * h, bay = 1 + ho % 100 % 5;
+    var span = Math.min(all - 1, Math.max(2, Math.round(all * 0.16)));
+    var from = band === '저층' ? 0 : band === '중층' ? Math.round((all - span) / 2) : all - span;
+    var by = y0 - (from + span) * h, mid = by + span * h / 2;
     var b = '<path class="d-f" d="' + f + '"/><path class="d-l" d="M' + x + ' ' + y0 + 'V' + top.toFixed(2) + 'h' + w + 'V' + y0 + 'M18 ' + y0 + 'h204"/>'
       + '<path class="d-l" d="M58 ' + y0 + 'V' + top.toFixed(2) + 'M54 ' + y0 + 'h8M54 ' + top.toFixed(2) + 'h8"/>'
-      + '<rect class="d-a" x="' + x + '" y="' + uy.toFixed(2) + '" width="' + w + '" height="' + h + '"/>'
-      + '<rect class="d-c" x="' + (x + bay * bw).toFixed(2) + '" y="' + uy.toFixed(2) + '" width="' + bw.toFixed(2) + '" height="' + h + '"/>'
-      + '<path class="d-s" d="M' + (x + w) + ' ' + (uy + h / 2).toFixed(2) + 'h22"/>'
-      + '<text class="d-t" x="' + (x + w + 27) + '" y="' + (uy + h / 2 + 5).toFixed(2) + '">' + floor + 'F</text>'
+      + '<rect class="d-a" x="' + x + '" y="' + by.toFixed(2) + '" width="' + w + '" height="' + (span * h).toFixed(2) + '"/>'
+      + '<path class="d-s" d="M' + (x + w) + ' ' + mid.toFixed(2) + 'h22"/>'
+      + '<text class="d-t" x="' + (x + w + 27) + '" y="' + (mid + 5).toFixed(2) + '">' + band + '</text>'
       + '<text class="d-t" text-anchor="end" x="50" y="' + (top + 5).toFixed(2) + '" style="opacity:.7">' + all + 'F</text>';
-    if (big) b += '<text class="d-k" x="18" y="172">지상 ' + all + '층 가운데 ' + floor + '층</text>';
-    return svg('지상 ' + all + '층 건물에서 ' + floor + '층 위치를 표시한 입면 개념도', b, big ? '' : '27 24 188 141');
+    if (big) b += '<text class="d-k" x="18" y="172">지상 ' + all + '층 · ' + band + '</text>';
+    return svg('지상 ' + all + '층 건물에서 ' + band + ' 위치를 표시한 입면 개념도', b, big ? '' : '27 24 188 141');
   }
 
   function volume(it, big){
@@ -135,7 +138,7 @@
     if (big) b += '<text class="d-k" x="14" y="168">대지 ' + spec(it, '대지면적') + '</text><text class="d-k" text-anchor="end" x="226" y="168">연면적 ' + spec(it, '연면적') + '</text>';
     return svg('대지면적과 연면적 비례로 그린 건물 배치 개념도', b);
   }
-  function drawing(it, big){ return spec(it, '호실·층') ? tower(it, big) : volume(it, big); }
+  function drawing(it, big){ return (spec(it, '호실·층') || spec(it, '층·규모')) ? tower(it, big) : volume(it, big); }
 
   /* ---------- 5) 권역 ---------- */
   var rv = $('#region-view'), setRegionTab;
