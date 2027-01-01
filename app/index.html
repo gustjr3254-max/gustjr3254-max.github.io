@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#070B14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="신소장">
+<title>신소장 통합 홈</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-512.png">
+<style>
+  :root {
+    --bg: #070B14;
+    --surface: #0F172A;
+    --surface-hover: #162038;
+    --gold: #E3D0A0;
+    --gold-line: rgba(227, 208, 160, 0.36);
+    --line: rgba(227, 208, 160, 0.16);
+    --ink: #F5F2EB;
+    --muted: #B6BAC4;
+    --radius: 14px;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    min-height: 100%;
+    overflow-x: hidden;
+  }
+
+  body {
+    background:
+      radial-gradient(circle at 50% -10%, rgba(200, 162, 77, 0.15), transparent 52%),
+      var(--bg);
+    padding: 20px 16px calc(36px + env(safe-area-inset-bottom));
+  }
+
+  .wrap {
+    max-width: 1040px;
+    margin: 0 auto;
+  }
+
+  .hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 16px 18px;
+    border: 1.5px solid var(--gold-line);
+    border-radius: var(--radius);
+    background: linear-gradient(145deg, rgba(15, 23, 42, 0.96), rgba(7, 11, 20, 0.96));
+    margin-bottom: 24px;
+  }
+
+  .hero-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+  }
+
+  .emblem {
+    width: 56px;
+    height: 56px;
+    border-radius: 10px;
+    flex-shrink: 0;
+    border: 1px solid var(--gold-line);
+  }
+
+  .brand {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--gold);
+  }
+
+  .brand-sub {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.35;
+  }
+
+  .sync-badge {
+    display: none;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--gold);
+    border: 1px solid var(--gold-line);
+    background: rgba(200, 162, 77, 0.1);
+    padding: 6px 11px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .section-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 22px 2px 11px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--gold);
+  }
+
+  .section-title span.note {
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--muted);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+  }
+
+  @media (min-width: 720px) {
+    body { padding: 30px 28px calc(48px + env(safe-area-inset-bottom)); }
+    .sync-badge { display: inline-flex; align-items: center; gap: 6px; }
+    .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 13px; }
+    .brand { font-size: 24px; }
+  }
+
+  a.tile {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-decoration: none;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1.5px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px 14px;
+    min-height: 108px;
+    transition: transform 0.08s ease, background 0.12s ease, border-color 0.12s ease;
+  }
+
+  a.tile.core {
+    min-height: 120px;
+    border-color: var(--gold-line);
+    background: linear-gradient(160deg, #131D33 0%, #0D1424 100%);
+  }
+
+  a.tile:active {
+    transform: scale(0.97);
+    background: var(--surface-hover);
+    border-color: var(--gold);
+  }
+
+  @media (hover: hover) {
+    a.tile:hover {
+      background: var(--surface-hover);
+      border-color: var(--gold);
+    }
+  }
+
+  .tile-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .tile-ico { font-size: 22px; line-height: 1; }
+  .tile-arrow { font-size: 13px; color: var(--gold); opacity: 0.85; }
+
+  .tile-name {
+    margin-top: 12px;
+    font-size: 15.5px;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    color: #FFFFFF;
+  }
+
+  .tile-desc {
+    margin-top: 4px;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.35;
+  }
+
+  .foot {
+    margin-top: 28px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    text-align: center;
+    font-size: 11.5px;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="hero">
+    <div class="hero-left">
+      <img src="./icon-192.png" alt="신소장" class="emblem">
+      <div>
+        <h1 class="brand">신소장 통합 홈</h1>
+        <p class="brand-sub">미사역백호공인중개사사무소 · 폰 · 노트북 겸용 런처</p>
+      </div>
+    </div>
+    <span class="sync-badge">● 수정 즉시 반영</span>
+  </header>
+
+  <div class="section-title">
+    <span>업무 사이트 바로가기</span>
+    <span class="note">폰 · 노트북 공통</span>
+  </div>
+  <section class="grid">
+    <a class="tile core" href="https://irts.molit.go.kr/" target="_blank" rel="noopener">
+      <div class="tile-top"><span class="tile-ico">✍️</span><span class="tile-arrow">↗</span></div>
+      <div>
+        <div class="tile-name">전자계약시스템</div>
+        <div class="tile-desc">국토교통부 · 계약서 작성</div>
+      </div>
+    </a>
+    <a class="tile core" href="https://homesdid.co.kr/" target="_blank" rel="noopener">
+      <div class="tile-top"><span class="tile-ico">📢</span><span class="tile-arrow">↗</span></div>
+      <div>
+        <div class="tile-name">선방 매물관리</div>
+        <div class="tile-desc">광고 · 결제대기 · 만기</div>
+      </div>
+    </a>
+    <a class="tile core" href="https://www.eais.go.kr/" target="_blank" rel="noopener">
+      <div class="tile-top"><span class="tile-ico">🏗️</span><span class="tile-arrow">↗</span></div>
+      <div>
+        <div class="tile-name">세움터</div>
+        <div class="tile-desc">건축물대장 무료 열람</div>
+      </div>
+    </a>
+    <a class="tile core" href="https://kbland.kr/" target="_blank" rel="noopener">
+      <div class="tile-top"><span class="tile-ico">💰</span><span class="tile-arrow">↗</span></div>
+      <div>
+        <div class="tile-name">KB부동산</div>
+        <div class="tile-desc">1순위 KB시세 조회</div>
+      </div>
+    </a>
+  </section>
+
+  <div class="section-title">
+    <span>신소장 채널 · 드라이브</span>
+    <span class="note">공개 안전 링크</span>
+  </div>
+  <section class="grid">
+    <a class="tile" href="https://drive.google.com/drive/my-drive" target="_blank" rel="noopener">
+      <div class="tile-top"><span class="tile-ico">📁</span><span class="tile-arrow">↗</span></div>
+      <div>
+        <div class="tile-name">Google 드라이브</div>
+        <div class="tile-desc">계약 서류 원본 보관</div>
+      </div>
+    </a>
+    <a class="tile" href="https://blog.naver.com/shin_sojang" target="_blank" rel="noopener">
+      <div class="tile-top"><span class="tile-ico">📝</span><span class="tile-arrow">↗</span></div>
+      <div>
+        <div class="tile-name">네이버 블로그</div>
+        <div class="tile-desc">신소장의 부동산노트</div>
+      </div>
+    </a>
+    <a class="tile" href="https://gustjr3254-max.github.io/" target="_blank" rel="noopener">
+      <div class="tile-top"><span class="tile-ico">🏢</span><span class="tile-arrow">↗</span></div>
+      <div>
+        <div class="tile-name">홈페이지 (비주거)</div>
+        <div class="tile-desc">공장 · 창고 · 상가</div>
+      </div>
+    </a>
+    <a class="tile" href="https://gustjr3254-max.github.io/home/" target="_blank" rel="noopener">
+      <div class="tile-top"><span class="tile-ico">🏠</span><span class="tile-arrow">↗</span></div>
+      <div>
+        <div class="tile-name">홈페이지 (주거)</div>
+        <div class="tile-desc">아파트 · 오피스텔</div>
+      </div>
+    </a>
+  </section>
+
+  <div class="section-title">
+    <span>피클 미니앱 바로 열기</span>
+    <span class="note">피클 앱 설치 기기 전용</span>
+  </div>
+  <section class="grid">
+    <a class="tile" href="pickle://mini-app?id=e764e40c-0479-4054-b6f1-21cd9b069e1d">
+      <div class="tile-top"><span class="tile-ico">📋</span><span class="tile-arrow">↗</span></div>
+      <div>
+        <div class="tile-name">계약관리</div>
+        <div class="tile-desc">임대차 · 매매 전 과정</div>
+      </div>
+    </a>
+    <a class="tile" href="pickle://mini-app?id=db99e2c5-aecb-4054-a5dd-17683c35ff3b">
+      <div class="tile-top"><span class="tile-ico">👥</span><span class="tile-arrow">↗</span></div>
+      <div>
+        <div class="tile-name">고객관리</div>
+        <div class="tile-desc">단골 · 만기일 보드</div>
+      </div>
+    </a>
+    <a class="tile" href="pickle://mini-app?id=c446ee29-ad95-43ff-954b-9e031deea0a8">
+      <div class="tile-top"><span class="tile-ico">🏷️</span><span class="tile-arrow">↗</span></div>
+      <div>
+        <div class="tile-name">광고노출</div>
+        <div class="tile-desc">5채널 광고 스튜디오</div>
+      </div>
+    </a>
+    <a class="tile" href="pickle://mini-app?id=bd4b9c53-112d-4542-86a6-13108606cf74">
+      <div class="tile-top"><span class="tile-ico">📊</span><span class="tile-arrow">↗</span></div>
+      <div>
+        <div class="tile-name">매물 비교표</div>
+        <div class="tile-desc">후보 매물 비교</div>
+      </div>
+    </a>
+    <a class="tile" href="pickle://mini-app?id=d18caace-6f1e-4235-b03d-014925ec7a5f">
+      <div class="tile-top"><span class="tile-ico">🧮</span><span class="tile-arrow">↗</span></div>
+      <div>
+        <div class="tile-name">중개 계산기</div>
+        <div class="tile-desc">보증한도 · 중개보수</div>
+      </div>
+    </a>
+    <a class="tile" href="pickle://mini-app?id=bdd21afb-b73c-435a-b7f6-4ef92edbb6f7">
+      <div class="tile-top"><span class="tile-ico">🎬</span><span class="tile-arrow">↗</span></div>
+      <div>
+        <div class="tile-name">콘텐츠 스튜디오</div>
+        <div class="tile-desc">백호 · 마루 릴스</div>
+      </div>
+    </a>
+    <a class="tile" href="pickle://mini-app?id=659640a2-27ae-4b5d-ba60-0e1848306b10">
+      <div class="tile-top"><span class="tile-ico">📈</span><span class="tile-arrow">↗</span></div>
+      <div>
+        <div class="tile-name">주식 원칙 계산기</div>
+        <div class="tile-desc">수량 · 총액 증감</div>
+      </div>
+    </a>
+    <a class="tile" href="pickle://mini-app?id=ecf6038e-030f-4a3b-b731-7f01e2643e18">
+      <div class="tile-top"><span class="tile-ico">🏛️</span><span class="tile-arrow">↗</span></div>
+      <div>
+        <div class="tile-name">피클 통합 홈</div>
+        <div class="tile-desc">단축 명령 버튼 포함</div>
+      </div>
+    </a>
+  </section>
+
+  <footer class="foot">
+    개인정보 미포함 안전 런처 · 백호가 수정 후 푸시하면 다음 열기 때 바로 반영됩니다.
+  </footer>
+</main>
+</body>
+</html>
