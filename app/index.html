@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#070B14">
+<meta name="theme-color" content="#FAF8F4">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="신소장">
@@ -15,14 +15,14 @@
 <link rel="apple-touch-icon" href="./icon-512.png">
 <style>
   :root {
-    --bg: #070B14;
-    --surface: #0F172A;
-    --surface-hover: #17223B;
-    --gold: #E3D0A0;
-    --gold-line: rgba(227, 208, 160, 0.42);
-    --line: rgba(227, 208, 160, 0.28);
-    --ink: #F5F2EB;
-    --muted: #C2C7D1;
+    --bg: #FAF8F4;
+    --surface: #FFFFFF;
+    --surface-hover: #F3EFE7;
+    --gold: #8F6D32;
+    --gold-line: #D4C5AA;
+    --line: #DFD8CC;
+    --ink: #111A2B;
+    --muted: #5A6373;
     --radius: 13px;
   }
 
@@ -40,9 +40,7 @@
   }
 
   body {
-    background:
-      radial-gradient(circle at 50% -10%, rgba(200, 162, 77, 0.12), transparent 52%),
-      var(--bg);
+    background: var(--bg);
     padding: calc(18px + env(safe-area-inset-top)) 16px calc(36px + env(safe-area-inset-bottom));
   }
 
@@ -55,7 +53,8 @@
     padding: 15px 17px;
     border: 1.5px solid var(--gold-line);
     border-radius: var(--radius);
-    background: linear-gradient(145deg, rgba(15, 23, 42, 0.96), rgba(7, 11, 20, 0.96));
+    background: #FFFFFF;
+    box-shadow: 0 2px 10px rgba(17, 26, 43, 0.04);
     margin-bottom: 22px;
   }
 
@@ -72,7 +71,7 @@
     font-size: 20px;
     font-weight: 700;
     letter-spacing: -0.02em;
-    color: var(--gold);
+    color: var(--ink);
   }
 
   .brand-sub {
@@ -92,7 +91,7 @@
     color: var(--ink);
   }
 
-  h2.section-title.primary { color: var(--gold); }
+  h2.section-title.primary { color: var(--ink); }
 
   h2.section-title span.note {
     font-size: 12.5px;
@@ -125,12 +124,12 @@
     justify-content: space-between;
     text-decoration: none;
     color: var(--ink);
-    background: var(--surface);
+    background: #FFFFFF;
     border: 1.5px solid var(--gold-line);
     border-radius: var(--radius);
     padding: 15px 14px;
     min-height: 96px;
-    background: linear-gradient(160deg, #131D33 0%, #0D1424 100%);
+    box-shadow: 0 2px 8px rgba(17, 26, 43, 0.04);
     transition: transform 0.08s ease, background 0.12s ease, border-color 0.12s ease;
   }
 
@@ -151,7 +150,7 @@
     font-size: 16px;
     font-weight: 700;
     line-height: 1.25;
-    color: #FFFFFF;
+    color: var(--ink);
   }
 
   .tile-desc {
@@ -178,7 +177,7 @@
   .site-title {
     font-size: 14.5px;
     font-weight: 700;
-    color: #FFFFFF;
+    color: var(--ink);
   }
 
   .site-sub {
