@@ -1,0 +1,31 @@
+{
+  "name": "신소장 부동산",
+  "short_name": "신소장 부동산",
+  "description": "공장·창고·상가 및 주거용 오피스텔·아파트 중개",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#060911",
+  "theme_color": "#060911",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "/assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
